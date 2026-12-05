@@ -673,6 +673,254 @@
       "file": "wavingeye/motion/intro-split-keyframes.png",
       "type": "image/png",
       "sha256": "4453aadbcd423d7cd468c91698257f16fef4e8b06e0f6ce7154fd7e15afb458a"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark",
+      "variant": "navy",
+      "file": "wavingpanel/mark-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "685ddfbcc47d77f80653e4c25532efefa72c1f56d3f59673235ddfbd56669736"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark",
+      "variant": "pink",
+      "file": "wavingpanel/mark-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "e0301c103d2870c94bb4788350344cc9d2f0c974121ebad93043954201ed3a67"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark",
+      "variant": "white",
+      "file": "wavingpanel/mark-white.svg",
+      "type": "image/svg+xml",
+      "sha256": "9199882e36f1ccc75332fc0cc8b516ca936e1b41b9ea8d1c1bb06c2c1f7a9339"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark",
+      "variant": "current",
+      "file": "wavingpanel/mark-current.svg",
+      "type": "image/svg+xml",
+      "sha256": "56cc0919534df24cc14a53de54e9eba27d5e246a10a2edd7da5512ad2c27a591"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark-small",
+      "variant": "navy",
+      "file": "wavingpanel/mark-small-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "e07ec065230dd404f52b46b9a44d222454bb79b0b2dec0989cfe2192a0aab57e"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark-small",
+      "variant": "pink",
+      "file": "wavingpanel/mark-small-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "8dd919d0bb46dd3a8ee0b750c2599b9ccdc2c21c9fc843639f89c89c7a8146b4"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark-small",
+      "variant": "white",
+      "file": "wavingpanel/mark-small-white.svg",
+      "type": "image/svg+xml",
+      "sha256": "ec9e68f687b7b40ceb2996a4dbe06346a444abb39ccb90315b95c1c0c6a6b663"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "mark-small",
+      "variant": "current",
+      "file": "wavingpanel/mark-small-current.svg",
+      "type": "image/svg+xml",
+      "sha256": "c138c448f7e7794414d2d11decdc75181e55cccb1ea25876439cbf6de2ced993"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "wordmark",
+      "variant": "navy",
+      "file": "wavingpanel/wordmark-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "3c868da94ea49921a27dd797936dc0ba733a4d886c80d18b308f3f8e1f32fccd"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "wordmark",
+      "variant": "pink",
+      "file": "wavingpanel/wordmark-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "a5a34ad1da73157f99ea9479c95ed878282ad5e9449730f990a4e116c7d261ba"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "wordmark",
+      "variant": "white",
+      "file": "wavingpanel/wordmark-white.svg",
+      "type": "image/svg+xml",
+      "sha256": "ac644f5151c473bd10c78ccfa22266d51a94933766d6e420493aaa4a0e8b50d2"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "wordmark",
+      "variant": "current",
+      "file": "wavingpanel/wordmark-current.svg",
+      "type": "image/svg+xml",
+      "sha256": "3862feacae431889a127c54f89bc10551a37be2f7d75f76360f7bab5dc075658"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-split",
+      "variant": "navy",
+      "file": "wavingpanel/lockup-split-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "bbfc0edd8fc116525440c0f8f1e5169d06b06e387fa8904c0c8b29a224c8d0c0"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-split",
+      "variant": "pink",
+      "file": "wavingpanel/lockup-split-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "4198db847505c24e7dd10d88a832fcfe0132ac1c398ab945b1253ba4a5e329c7"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-split",
+      "variant": "white",
+      "file": "wavingpanel/lockup-split-white.svg",
+      "type": "image/svg+xml",
+      "sha256": "449c3948261ff857848423f43c9fdad412110f51403b4c1d4525ef780962c8b4"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-split",
+      "variant": "current",
+      "file": "wavingpanel/lockup-split-current.svg",
+      "type": "image/svg+xml",
+      "sha256": "0e404afe81aca79485bd8a2d565aed9d4a6411141d6cd2d121a29bd14900d889"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-horizontal",
+      "variant": "navy",
+      "file": "wavingpanel/lockup-horizontal-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "a5bad1eed82043016e15dc8357e8a5101e3341239a38faface734fc8c5f3131e"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-horizontal",
+      "variant": "pink",
+      "file": "wavingpanel/lockup-horizontal-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "c2898d98ed869def3e90557d561d676eba2d3998d13ffc2476f8748343086896"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-horizontal",
+      "variant": "white",
+      "file": "wavingpanel/lockup-horizontal-white.svg",
+      "type": "image/svg+xml",
+      "sha256": "e18ae169572ffffe232b1f7addf52360f26d23c16e4e179ee9e9f695c2a1e921"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "lockup-horizontal",
+      "variant": "current",
+      "file": "wavingpanel/lockup-horizontal-current.svg",
+      "type": "image/svg+xml",
+      "sha256": "31a9b1ec6ca62d375f835fe7279b1bea9a6d99fe6783d13f58fb3401dd644de0"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "boxed-icon",
+      "variant": "white-on-navy",
+      "file": "wavingpanel/boxed-icon-white-on-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "2e81d06a99fe24b5a05b1f63a28d3d507a542e02c328ae16f9d48e922cb740b3"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "boxed-icon",
+      "variant": "white-on-pink",
+      "file": "wavingpanel/boxed-icon-white-on-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "3511a316d206473e2be3492c82e29c7bcaa3cd709601929fd7db9b66e0dc17d4"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "boxed-icon",
+      "variant": "pink-on-navy",
+      "file": "wavingpanel/boxed-icon-pink-on-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "e066937b49ef59eb0fc3ed8838b9a88eb1d8cd3a3dc56dd3d9d315919c4daddd"
+    },
+    {
+      "product": "wavingpanel",
+      "form": "boxed-icon",
+      "variant": "reverse",
+      "file": "wavingpanel/boxed-icon-reverse.svg",
+      "type": "image/svg+xml",
+      "sha256": "a60a832be1cac57e294b3a3589f8fbdd9f352c11f9830cce9107d59f93ca7088"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "favicon",
+      "file": "wavingpanel/favicon-16.png",
+      "type": "image/png",
+      "sha256": "3074e69e6330d3e4ec36773d1ceb0f20227926e8f3876ceb5992c942a3561905"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "favicon",
+      "file": "wavingpanel/favicon-32.png",
+      "type": "image/png",
+      "sha256": "6eef0864491a351d4c261b29bef6ec14204ef4c895296da8784aec0685ab8f50"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "favicon",
+      "file": "wavingpanel/favicon-48.png",
+      "type": "image/png",
+      "sha256": "60448bc36cbfa0648b3c1f8408da93320c42699fb765d336f4276424deb0e70f"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "apple-touch",
+      "file": "wavingpanel/apple-touch-icon-180.png",
+      "type": "image/png",
+      "sha256": "7effb280643c3924681e9b28a178efc27eb678a7716a3c9f7e6ce6dec579a6d3"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "android",
+      "file": "wavingpanel/android-192.png",
+      "type": "image/png",
+      "sha256": "a62db72b9c247b2fbe013edb50f8230b2d557f02c70bfb5d67a4f16275822fc0"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "android",
+      "file": "wavingpanel/android-512.png",
+      "type": "image/png",
+      "sha256": "805b6325c1d5c330f7ba7d44403d23916d73737519f4d44a1aebe026022c0fef"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "android",
+      "file": "wavingpanel/android-adaptive-foreground-432.png",
+      "type": "image/png",
+      "sha256": "f9a56a6fa9f033aaadd8e1568095cb87f4b96142c5419e5daf786450e81477d7"
+    },
+    {
+      "product": "wavingpanel",
+      "target": "maskable",
+      "file": "wavingpanel/maskable-512.png",
+      "type": "image/png",
+      "sha256": "a433fa16acd018add9df8029af3c1d174cde07d8886a0983a11eebe08832d148"
     }
   ],
   "tokens": {
@@ -1105,6 +1353,76 @@
       "sha256": "d147afbda14a31c7513934264ec40e62799cd234c9a6b9798273b842a18af396"
     },
     {
+      "file": "print/wavingpanel/icon-reversed.eps",
+      "bytes": 704,
+      "sha256": "0a219916898823855ab64053fe5cbd133b65b6d9a8ac314946723a7308c0a66c"
+    },
+    {
+      "file": "print/wavingpanel/icon-reversed.pdf",
+      "bytes": 927,
+      "sha256": "fd0c4ed33252a74e3658cd4d6a0521e5c8be93a50a008673f59865d8d0125ece"
+    },
+    {
+      "file": "print/wavingpanel/lockup-black.eps",
+      "bytes": 4986,
+      "sha256": "86511cd0114f14388a1827586d303b8249e09bf763502e27e57d979fd386cab1"
+    },
+    {
+      "file": "print/wavingpanel/lockup-black.pdf",
+      "bytes": 4364,
+      "sha256": "c27e5c10dfb64cedab8b1cfbf4a92dabfca9bdd86799356fc2c2b14b5be5e48d"
+    },
+    {
+      "file": "print/wavingpanel/lockup-navy.eps",
+      "bytes": 4986,
+      "sha256": "29752775a1a873f5d5d268657582a17bd1cd20cd728420dd549663ebb33bca7a"
+    },
+    {
+      "file": "print/wavingpanel/lockup-navy.pdf",
+      "bytes": 4382,
+      "sha256": "3366ccf945aa9532e5ac4f6f0238d0d279bb3666fb9a7583a2d6923eb197c3f8"
+    },
+    {
+      "file": "print/wavingpanel/lockup-pink.eps",
+      "bytes": 4986,
+      "sha256": "9ae91f041912607b6d462c69909f1ad9abcfaa684257618b8c2aa853b4df05cb"
+    },
+    {
+      "file": "print/wavingpanel/lockup-pink.pdf",
+      "bytes": 4380,
+      "sha256": "404daa9adc9477f7cedafefcbaa12801b031e6dfc6c63b17eeea87b6bdd50534"
+    },
+    {
+      "file": "print/wavingpanel/mark-black.eps",
+      "bytes": 574,
+      "sha256": "ce3cea0e3afebe761096fc4a81a93555327faf41fae76b713dfdb7a5c921118b"
+    },
+    {
+      "file": "print/wavingpanel/mark-black.pdf",
+      "bytes": 879,
+      "sha256": "45f5f0667fb95a5075295115a30743c057d070895bce7295af8888b210124781"
+    },
+    {
+      "file": "print/wavingpanel/mark-navy.eps",
+      "bytes": 574,
+      "sha256": "bfc3c871b09d833a186d849f5833faf18c03be4ba78ae8aceb30e8cf11dbf62d"
+    },
+    {
+      "file": "print/wavingpanel/mark-navy.pdf",
+      "bytes": 888,
+      "sha256": "e22fd7afb847209cbb053464297b465b6bef1104b591d319f8491d79ce7f5d0c"
+    },
+    {
+      "file": "print/wavingpanel/mark-pink.eps",
+      "bytes": 574,
+      "sha256": "444f4987017f507df679f9e108e2764ac3340d73530e1e1eeab4023b7c3db207"
+    },
+    {
+      "file": "print/wavingpanel/mark-pink.pdf",
+      "bytes": 887,
+      "sha256": "386afdda24805d7738d1eab49e21a1bafe3eeab5a7246dce3c5865aad21221a9"
+    },
+    {
       "file": "tokens/brand.css",
       "bytes": 573,
       "sha256": "011f8e7ab3b9109a004becde5e437b3456e3be38d811fa69ba21d9cc68d70dc7"
@@ -1403,7 +1721,212 @@
       "file": "wavingeye/wordmark-white.svg",
       "bytes": 1611,
       "sha256": "e84fddb5cab7134c697fab25704c1cb7ab30d3a9351da6242e52ce35d9437a79"
+    },
+    {
+      "file": "wavingpanel/android-192.png",
+      "bytes": 1438,
+      "sha256": "a62db72b9c247b2fbe013edb50f8230b2d557f02c70bfb5d67a4f16275822fc0"
+    },
+    {
+      "file": "wavingpanel/android-512.png",
+      "bytes": 5358,
+      "sha256": "805b6325c1d5c330f7ba7d44403d23916d73737519f4d44a1aebe026022c0fef"
+    },
+    {
+      "file": "wavingpanel/android-adaptive-foreground-432.png",
+      "bytes": 5093,
+      "sha256": "f9a56a6fa9f033aaadd8e1568095cb87f4b96142c5419e5daf786450e81477d7"
+    },
+    {
+      "file": "wavingpanel/apple-touch-icon-180.png",
+      "bytes": 1460,
+      "sha256": "7effb280643c3924681e9b28a178efc27eb678a7716a3c9f7e6ce6dec579a6d3"
+    },
+    {
+      "file": "wavingpanel/boxed-icon-pink-on-navy.svg",
+      "bytes": 387,
+      "sha256": "e066937b49ef59eb0fc3ed8838b9a88eb1d8cd3a3dc56dd3d9d315919c4daddd"
+    },
+    {
+      "file": "wavingpanel/boxed-icon-reverse.svg",
+      "bytes": 387,
+      "sha256": "a60a832be1cac57e294b3a3589f8fbdd9f352c11f9830cce9107d59f93ca7088"
+    },
+    {
+      "file": "wavingpanel/boxed-icon-white-on-navy.svg",
+      "bytes": 387,
+      "sha256": "2e81d06a99fe24b5a05b1f63a28d3d507a542e02c328ae16f9d48e922cb740b3"
+    },
+    {
+      "file": "wavingpanel/boxed-icon-white-on-pink.svg",
+      "bytes": 387,
+      "sha256": "3511a316d206473e2be3492c82e29c7bcaa3cd709601929fd7db9b66e0dc17d4"
+    },
+    {
+      "file": "wavingpanel/favicon-16.png",
+      "bytes": 286,
+      "sha256": "3074e69e6330d3e4ec36773d1ceb0f20227926e8f3876ceb5992c942a3561905"
+    },
+    {
+      "file": "wavingpanel/favicon-32.png",
+      "bytes": 339,
+      "sha256": "6eef0864491a351d4c261b29bef6ec14204ef4c895296da8784aec0685ab8f50"
+    },
+    {
+      "file": "wavingpanel/favicon-48.png",
+      "bytes": 472,
+      "sha256": "60448bc36cbfa0648b3c1f8408da93320c42699fb765d336f4276424deb0e70f"
+    },
+    {
+      "file": "wavingpanel/favicon.ico",
+      "bytes": 1151,
+      "sha256": "89f2b7ebf571d566683cb2a542393d19a28fb32b54249cf2e5e058f5f3adca56"
+    },
+    {
+      "file": "wavingpanel/favicon.svg",
+      "bytes": 369,
+      "sha256": "f03a2f4c3d44405813c1ed6d0fe07070ce918b3f333d89bb719e77d5fd3c2455"
+    },
+    {
+      "file": "wavingpanel/head.html",
+      "bytes": 317,
+      "sha256": "13e970a1f9d18891aaf805ecbf7eec9e6102e0dffffb3182a8e1c39aa185af3b"
+    },
+    {
+      "file": "wavingpanel/lockup-horizontal-current.svg",
+      "bytes": 2250,
+      "sha256": "31a9b1ec6ca62d375f835fe7279b1bea9a6d99fe6783d13f58fb3401dd644de0"
+    },
+    {
+      "file": "wavingpanel/lockup-horizontal-navy.svg",
+      "bytes": 2240,
+      "sha256": "a5bad1eed82043016e15dc8357e8a5101e3341239a38faface734fc8c5f3131e"
+    },
+    {
+      "file": "wavingpanel/lockup-horizontal-pink.svg",
+      "bytes": 2240,
+      "sha256": "c2898d98ed869def3e90557d561d676eba2d3998d13ffc2476f8748343086896"
+    },
+    {
+      "file": "wavingpanel/lockup-horizontal-white.svg",
+      "bytes": 2240,
+      "sha256": "e18ae169572ffffe232b1f7addf52360f26d23c16e4e179ee9e9f695c2a1e921"
+    },
+    {
+      "file": "wavingpanel/lockup-split-current.svg",
+      "bytes": 2337,
+      "sha256": "0e404afe81aca79485bd8a2d565aed9d4a6411141d6cd2d121a29bd14900d889"
+    },
+    {
+      "file": "wavingpanel/lockup-split-navy.svg",
+      "bytes": 2322,
+      "sha256": "bbfc0edd8fc116525440c0f8f1e5169d06b06e387fa8904c0c8b29a224c8d0c0"
+    },
+    {
+      "file": "wavingpanel/lockup-split-pink.svg",
+      "bytes": 2322,
+      "sha256": "4198db847505c24e7dd10d88a832fcfe0132ac1c398ab945b1253ba4a5e329c7"
+    },
+    {
+      "file": "wavingpanel/lockup-split-white.svg",
+      "bytes": 2322,
+      "sha256": "449c3948261ff857848423f43c9fdad412110f51403b4c1d4525ef780962c8b4"
+    },
+    {
+      "file": "wavingpanel/mark-current.svg",
+      "bytes": 295,
+      "sha256": "56cc0919534df24cc14a53de54e9eba27d5e246a10a2edd7da5512ad2c27a591"
+    },
+    {
+      "file": "wavingpanel/mark-navy.svg",
+      "bytes": 290,
+      "sha256": "685ddfbcc47d77f80653e4c25532efefa72c1f56d3f59673235ddfbd56669736"
+    },
+    {
+      "file": "wavingpanel/mark-pink.svg",
+      "bytes": 290,
+      "sha256": "e0301c103d2870c94bb4788350344cc9d2f0c974121ebad93043954201ed3a67"
+    },
+    {
+      "file": "wavingpanel/mark-small-current.svg",
+      "bytes": 305,
+      "sha256": "c138c448f7e7794414d2d11decdc75181e55cccb1ea25876439cbf6de2ced993"
+    },
+    {
+      "file": "wavingpanel/mark-small-navy.svg",
+      "bytes": 300,
+      "sha256": "e07ec065230dd404f52b46b9a44d222454bb79b0b2dec0989cfe2192a0aab57e"
+    },
+    {
+      "file": "wavingpanel/mark-small-outline-current.svg",
+      "bytes": 431,
+      "sha256": "ad052b748e7586ca7ef35abf4751fb5b25a013d34420c8912bcea18f524e2895"
+    },
+    {
+      "file": "wavingpanel/mark-small-outline-navy.svg",
+      "bytes": 426,
+      "sha256": "efa8af17f5ac1f620b3bab6c0b1886b0da6ca4fa362243069e616431537b5496"
+    },
+    {
+      "file": "wavingpanel/mark-small-outline-pink.svg",
+      "bytes": 426,
+      "sha256": "6a1da04a99fc8a5206de9b5f97d71c452ca9929ab8dc864df789ffd80e136386"
+    },
+    {
+      "file": "wavingpanel/mark-small-outline-white.svg",
+      "bytes": 426,
+      "sha256": "54d8143cb6aaecbf88b54d9abf75b9d32c84fbcad432e66b4cc3c037d51a958f"
+    },
+    {
+      "file": "wavingpanel/mark-small-pink.svg",
+      "bytes": 300,
+      "sha256": "8dd919d0bb46dd3a8ee0b750c2599b9ccdc2c21c9fc843639f89c89c7a8146b4"
+    },
+    {
+      "file": "wavingpanel/mark-small-white.svg",
+      "bytes": 300,
+      "sha256": "ec9e68f687b7b40ceb2996a4dbe06346a444abb39ccb90315b95c1c0c6a6b663"
+    },
+    {
+      "file": "wavingpanel/mark-white.svg",
+      "bytes": 290,
+      "sha256": "9199882e36f1ccc75332fc0cc8b516ca936e1b41b9ea8d1c1bb06c2c1f7a9339"
+    },
+    {
+      "file": "wavingpanel/maskable-512.png",
+      "bytes": 5323,
+      "sha256": "a433fa16acd018add9df8029af3c1d174cde07d8886a0983a11eebe08832d148"
+    },
+    {
+      "file": "wavingpanel/paths.json",
+      "bytes": 716,
+      "sha256": "64d86710df7ad6945416b39dd4b790659203bb3760ac73eb88dcf9d5e8e97765"
+    },
+    {
+      "file": "wavingpanel/site.webmanifest",
+      "bytes": 505,
+      "sha256": "cc52afd74bf382550b251c4a4d47d8135766822e9423a74558a557b7d5ace7cb"
+    },
+    {
+      "file": "wavingpanel/wordmark-current.svg",
+      "bytes": 2002,
+      "sha256": "3862feacae431889a127c54f89bc10551a37be2f7d75f76360f7bab5dc075658"
+    },
+    {
+      "file": "wavingpanel/wordmark-navy.svg",
+      "bytes": 1997,
+      "sha256": "3c868da94ea49921a27dd797936dc0ba733a4d886c80d18b308f3f8e1f32fccd"
+    },
+    {
+      "file": "wavingpanel/wordmark-pink.svg",
+      "bytes": 1997,
+      "sha256": "a5a34ad1da73157f99ea9479c95ed878282ad5e9449730f990a4e116c7d261ba"
+    },
+    {
+      "file": "wavingpanel/wordmark-white.svg",
+      "bytes": 1997,
+      "sha256": "ac644f5151c473bd10c78ccfa22266d51a94933766d6e420493aaa4a0e8b50d2"
     }
   ],
-  "digest": "7f3e8619c3b82b116b69658be72b78bab263cab7ad296018e14c844bd4bec444"
+  "digest": "b111c1a6f9de2628dea8e0cbe0b040232f57403dda061ea5856c1e355046e32e"
 }
