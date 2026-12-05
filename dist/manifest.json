@@ -744,7 +744,7 @@
       "variant": "navy",
       "file": "wavingpanel/wordmark-navy.svg",
       "type": "image/svg+xml",
-      "sha256": "3c868da94ea49921a27dd797936dc0ba733a4d886c80d18b308f3f8e1f32fccd"
+      "sha256": "9df5fc6c33e1634f65809ff03809a425bc8be6207f79a66d15cf6a07c6487e37"
     },
     {
       "product": "wavingpanel",
@@ -752,7 +752,7 @@
       "variant": "pink",
       "file": "wavingpanel/wordmark-pink.svg",
       "type": "image/svg+xml",
-      "sha256": "a5a34ad1da73157f99ea9479c95ed878282ad5e9449730f990a4e116c7d261ba"
+      "sha256": "6660d1479c18d011fc5eaa93948f7021501e69820bf7774c45af0529dfbcd8fa"
     },
     {
       "product": "wavingpanel",
@@ -760,7 +760,7 @@
       "variant": "white",
       "file": "wavingpanel/wordmark-white.svg",
       "type": "image/svg+xml",
-      "sha256": "ac644f5151c473bd10c78ccfa22266d51a94933766d6e420493aaa4a0e8b50d2"
+      "sha256": "d038da28a75329b877e3af03dd4f2be4cacdc353ae42aa6d0682c1c0f29dd686"
     },
     {
       "product": "wavingpanel",
@@ -768,39 +768,7 @@
       "variant": "current",
       "file": "wavingpanel/wordmark-current.svg",
       "type": "image/svg+xml",
-      "sha256": "3862feacae431889a127c54f89bc10551a37be2f7d75f76360f7bab5dc075658"
-    },
-    {
-      "product": "wavingpanel",
-      "form": "lockup-split",
-      "variant": "navy",
-      "file": "wavingpanel/lockup-split-navy.svg",
-      "type": "image/svg+xml",
-      "sha256": "bbfc0edd8fc116525440c0f8f1e5169d06b06e387fa8904c0c8b29a224c8d0c0"
-    },
-    {
-      "product": "wavingpanel",
-      "form": "lockup-split",
-      "variant": "pink",
-      "file": "wavingpanel/lockup-split-pink.svg",
-      "type": "image/svg+xml",
-      "sha256": "4198db847505c24e7dd10d88a832fcfe0132ac1c398ab945b1253ba4a5e329c7"
-    },
-    {
-      "product": "wavingpanel",
-      "form": "lockup-split",
-      "variant": "white",
-      "file": "wavingpanel/lockup-split-white.svg",
-      "type": "image/svg+xml",
-      "sha256": "449c3948261ff857848423f43c9fdad412110f51403b4c1d4525ef780962c8b4"
-    },
-    {
-      "product": "wavingpanel",
-      "form": "lockup-split",
-      "variant": "current",
-      "file": "wavingpanel/lockup-split-current.svg",
-      "type": "image/svg+xml",
-      "sha256": "0e404afe81aca79485bd8a2d565aed9d4a6411141d6cd2d121a29bd14900d889"
+      "sha256": "c76f9827089b3561a5e55091ab6040f94548988d9d08f52c19a37eec1c947fd6"
     },
     {
       "product": "wavingpanel",
@@ -808,7 +776,7 @@
       "variant": "navy",
       "file": "wavingpanel/lockup-horizontal-navy.svg",
       "type": "image/svg+xml",
-      "sha256": "a5bad1eed82043016e15dc8357e8a5101e3341239a38faface734fc8c5f3131e"
+      "sha256": "e07c1c7b2e84fb6c0a7f135775390b6ef1329ac32fe78bf10958b8075ad062f2"
     },
     {
       "product": "wavingpanel",
@@ -816,7 +784,7 @@
       "variant": "pink",
       "file": "wavingpanel/lockup-horizontal-pink.svg",
       "type": "image/svg+xml",
-      "sha256": "c2898d98ed869def3e90557d561d676eba2d3998d13ffc2476f8748343086896"
+      "sha256": "3f000cf7bb80411622e4d739a2316f7630c0227ac9a23dcaef0da76c539b69f1"
     },
     {
       "product": "wavingpanel",
@@ -824,7 +792,7 @@
       "variant": "white",
       "file": "wavingpanel/lockup-horizontal-white.svg",
       "type": "image/svg+xml",
-      "sha256": "e18ae169572ffffe232b1f7addf52360f26d23c16e4e179ee9e9f695c2a1e921"
+      "sha256": "811ce8734703d4fe6195968117ebc8cb707c2eca6179e6316dadef1c27defc00"
     },
     {
       "product": "wavingpanel",
@@ -832,7 +800,7 @@
       "variant": "current",
       "file": "wavingpanel/lockup-horizontal-current.svg",
       "type": "image/svg+xml",
-      "sha256": "31a9b1ec6ca62d375f835fe7279b1bea9a6d99fe6783d13f58fb3401dd644de0"
+      "sha256": "f14b03171f7946d06feb157f31852d2d85614aa9cd48406d823093dc9ada6353"
     },
     {
       "product": "wavingpanel",
@@ -1364,33 +1332,33 @@
     },
     {
       "file": "print/wavingpanel/lockup-black.eps",
-      "bytes": 4986,
-      "sha256": "86511cd0114f14388a1827586d303b8249e09bf763502e27e57d979fd386cab1"
+      "bytes": 4933,
+      "sha256": "be6b4b49f2450a9086d305e593afc4f02b865e53a0971ce3c412d0fb2589cd51"
     },
     {
       "file": "print/wavingpanel/lockup-black.pdf",
-      "bytes": 4364,
-      "sha256": "c27e5c10dfb64cedab8b1cfbf4a92dabfca9bdd86799356fc2c2b14b5be5e48d"
+      "bytes": 4627,
+      "sha256": "81d441d3829f051df812eb83fc48560f1e38ad37ae12bdd9ce966b887242b3b4"
     },
     {
       "file": "print/wavingpanel/lockup-navy.eps",
-      "bytes": 4986,
-      "sha256": "29752775a1a873f5d5d268657582a17bd1cd20cd728420dd549663ebb33bca7a"
+      "bytes": 4933,
+      "sha256": "cbce9e030c434d5dd533817f8d94eb29af2abf8fe3e17c0050b4a95a92f0e029"
     },
     {
       "file": "print/wavingpanel/lockup-navy.pdf",
-      "bytes": 4382,
-      "sha256": "3366ccf945aa9532e5ac4f6f0238d0d279bb3666fb9a7583a2d6923eb197c3f8"
+      "bytes": 4645,
+      "sha256": "41e21427284627e16c3a0959115d39c64d8f520bebb1a2053ef51594b72cf052"
     },
     {
       "file": "print/wavingpanel/lockup-pink.eps",
-      "bytes": 4986,
-      "sha256": "9ae91f041912607b6d462c69909f1ad9abcfaa684257618b8c2aa853b4df05cb"
+      "bytes": 4933,
+      "sha256": "382e87b54bda942934f1b199a2db2f9b97fa3b2a7ec3bceb9a1d7c04867e421d"
     },
     {
       "file": "print/wavingpanel/lockup-pink.pdf",
-      "bytes": 4380,
-      "sha256": "404daa9adc9477f7cedafefcbaa12801b031e6dfc6c63b17eeea87b6bdd50534"
+      "bytes": 4643,
+      "sha256": "8d71fe91c152aa46267e73da942bc7ea0579e6a25f991b7c8fb0fc0fe53e019b"
     },
     {
       "file": "print/wavingpanel/mark-black.eps",
@@ -1794,43 +1762,23 @@
     },
     {
       "file": "wavingpanel/lockup-horizontal-current.svg",
-      "bytes": 2250,
-      "sha256": "31a9b1ec6ca62d375f835fe7279b1bea9a6d99fe6783d13f58fb3401dd644de0"
+      "bytes": 2262,
+      "sha256": "f14b03171f7946d06feb157f31852d2d85614aa9cd48406d823093dc9ada6353"
     },
     {
       "file": "wavingpanel/lockup-horizontal-navy.svg",
-      "bytes": 2240,
-      "sha256": "a5bad1eed82043016e15dc8357e8a5101e3341239a38faface734fc8c5f3131e"
+      "bytes": 2252,
+      "sha256": "e07c1c7b2e84fb6c0a7f135775390b6ef1329ac32fe78bf10958b8075ad062f2"
     },
     {
       "file": "wavingpanel/lockup-horizontal-pink.svg",
-      "bytes": 2240,
-      "sha256": "c2898d98ed869def3e90557d561d676eba2d3998d13ffc2476f8748343086896"
+      "bytes": 2252,
+      "sha256": "3f000cf7bb80411622e4d739a2316f7630c0227ac9a23dcaef0da76c539b69f1"
     },
     {
       "file": "wavingpanel/lockup-horizontal-white.svg",
-      "bytes": 2240,
-      "sha256": "e18ae169572ffffe232b1f7addf52360f26d23c16e4e179ee9e9f695c2a1e921"
-    },
-    {
-      "file": "wavingpanel/lockup-split-current.svg",
-      "bytes": 2337,
-      "sha256": "0e404afe81aca79485bd8a2d565aed9d4a6411141d6cd2d121a29bd14900d889"
-    },
-    {
-      "file": "wavingpanel/lockup-split-navy.svg",
-      "bytes": 2322,
-      "sha256": "bbfc0edd8fc116525440c0f8f1e5169d06b06e387fa8904c0c8b29a224c8d0c0"
-    },
-    {
-      "file": "wavingpanel/lockup-split-pink.svg",
-      "bytes": 2322,
-      "sha256": "4198db847505c24e7dd10d88a832fcfe0132ac1c398ab945b1253ba4a5e329c7"
-    },
-    {
-      "file": "wavingpanel/lockup-split-white.svg",
-      "bytes": 2322,
-      "sha256": "449c3948261ff857848423f43c9fdad412110f51403b4c1d4525ef780962c8b4"
+      "bytes": 2252,
+      "sha256": "811ce8734703d4fe6195968117ebc8cb707c2eca6179e6316dadef1c27defc00"
     },
     {
       "file": "wavingpanel/mark-current.svg",
@@ -1909,24 +1857,24 @@
     },
     {
       "file": "wavingpanel/wordmark-current.svg",
-      "bytes": 2002,
-      "sha256": "3862feacae431889a127c54f89bc10551a37be2f7d75f76360f7bab5dc075658"
+      "bytes": 2014,
+      "sha256": "c76f9827089b3561a5e55091ab6040f94548988d9d08f52c19a37eec1c947fd6"
     },
     {
       "file": "wavingpanel/wordmark-navy.svg",
-      "bytes": 1997,
-      "sha256": "3c868da94ea49921a27dd797936dc0ba733a4d886c80d18b308f3f8e1f32fccd"
+      "bytes": 2009,
+      "sha256": "9df5fc6c33e1634f65809ff03809a425bc8be6207f79a66d15cf6a07c6487e37"
     },
     {
       "file": "wavingpanel/wordmark-pink.svg",
-      "bytes": 1997,
-      "sha256": "a5a34ad1da73157f99ea9479c95ed878282ad5e9449730f990a4e116c7d261ba"
+      "bytes": 2009,
+      "sha256": "6660d1479c18d011fc5eaa93948f7021501e69820bf7774c45af0529dfbcd8fa"
     },
     {
       "file": "wavingpanel/wordmark-white.svg",
-      "bytes": 1997,
-      "sha256": "ac644f5151c473bd10c78ccfa22266d51a94933766d6e420493aaa4a0e8b50d2"
+      "bytes": 2009,
+      "sha256": "d038da28a75329b877e3af03dd4f2be4cacdc353ae42aa6d0682c1c0f29dd686"
     }
   ],
-  "digest": "b111c1a6f9de2628dea8e0cbe0b040232f57403dda061ea5856c1e355046e32e"
+  "digest": "37308f9ac97e9a4b2c79a5d5b6095924fdede8a24d7d602ec3b6d7fecaab423c"
 }

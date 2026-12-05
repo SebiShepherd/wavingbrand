@@ -1,8 +1,7 @@
 {
   "name": "wavingpanel",
   "title": "WavingPanel",
-  "wordmark": "WAVING PANEL",
-  "split": ["WAVING", "PANEL"],
+  "wordmark": "OPS",
   "ink": {
     "primary": "{color.brand.navy}",
     "accent": "{color.brand.pink}",
@@ -12,7 +11,18 @@
     "surface": "{color.brand.navy}",
     "ink": "{color.brand.white}"
   },
-  "forms": ["mark", "mark-small", "wordmark", "lockup-split", "lockup-horizontal", "boxed-icon"],
-  "targets": ["favicon", "apple-touch", "android", "maskable"],
+  "forms": [
+    "mark",
+    "mark-small",
+    "wordmark",
+    "lockup-horizontal",
+    "boxed-icon"
+  ],
+  "targets": [
+    "favicon",
+    "apple-touch",
+    "android",
+    "maskable"
+  ],
   "base": "/brand/"
 }
