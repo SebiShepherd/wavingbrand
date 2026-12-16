@@ -327,6 +327,70 @@
       "sha256": "07a8540c163826d8f1ff83be02675cb2c3a85db71f58a3ba41e093f9e8f4be87"
     },
     {
+      "product": "kagami",
+      "form": "wordmark",
+      "variant": "navy",
+      "file": "kagami/wordmark-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "b9549162e0cc35699fb1c853e871b0ebc143ca5aedebbab6881ad758f1bcfd78"
+    },
+    {
+      "product": "kagami",
+      "form": "wordmark",
+      "variant": "pink",
+      "file": "kagami/wordmark-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "8910815569c59aed6efe62609de8dd367338cad4ad6a8b4a68f77d8693dcc23b"
+    },
+    {
+      "product": "kagami",
+      "form": "wordmark",
+      "variant": "white",
+      "file": "kagami/wordmark-white.svg",
+      "type": "image/svg+xml",
+      "sha256": "394bd1a69e8ee7c13a3b1d7dddeed8395e11c9c23bf51242eaac110a64320d00"
+    },
+    {
+      "product": "kagami",
+      "form": "wordmark",
+      "variant": "current",
+      "file": "kagami/wordmark-current.svg",
+      "type": "image/svg+xml",
+      "sha256": "9e9660fc06192542d93b08e3c4191e53b60dc10a929ac51da6a47f551895ce07"
+    },
+    {
+      "product": "kagami",
+      "form": "lockup-horizontal",
+      "variant": "navy",
+      "file": "kagami/lockup-horizontal-navy.svg",
+      "type": "image/svg+xml",
+      "sha256": "c34c130f3944fad0d58e0a822813dede0370216a43a02f730cae33f8e5ce9e3e"
+    },
+    {
+      "product": "kagami",
+      "form": "lockup-horizontal",
+      "variant": "pink",
+      "file": "kagami/lockup-horizontal-pink.svg",
+      "type": "image/svg+xml",
+      "sha256": "b7f21251a8bb129fa11027aa0d16eb2c0ce1e694a5f9597b4a100b43689ccb56"
+    },
+    {
+      "product": "kagami",
+      "form": "lockup-horizontal",
+      "variant": "white",
+      "file": "kagami/lockup-horizontal-white.svg",
+      "type": "image/svg+xml",
+      "sha256": "5fa89801ccccce7b41ec94b6674a0cf0dafebc25a1639db0db962a3a31ab712d"
+    },
+    {
+      "product": "kagami",
+      "form": "lockup-horizontal",
+      "variant": "current",
+      "file": "kagami/lockup-horizontal-current.svg",
+      "type": "image/svg+xml",
+      "sha256": "2210cfde42404186c56e2c5b04c0302a4045cbc343f892a3fa31ee2fe085d878"
+    },
+    {
       "product": "wavingeye",
       "form": "mark",
       "variant": "navy",
@@ -1166,6 +1230,86 @@
       "sha256": "a6f4f4712fba524b3147bb3f464e9b804201249ef932b8a7a6d74cae625badd3"
     },
     {
+      "file": "kagami/favicon.svg",
+      "bytes": 359,
+      "sha256": "77f99dc4377de9dece1d83710d71efad11cfe839b15966f3d1f8d432af55a40a"
+    },
+    {
+      "file": "kagami/head.html",
+      "bytes": 282,
+      "sha256": "b91a78b20001f70df2a2a3804973bbfc4590724a70f48b5e9aa11ef027daa6c3"
+    },
+    {
+      "file": "kagami/lockup-horizontal-current.svg",
+      "bytes": 1574,
+      "sha256": "2210cfde42404186c56e2c5b04c0302a4045cbc343f892a3fa31ee2fe085d878"
+    },
+    {
+      "file": "kagami/lockup-horizontal-navy.svg",
+      "bytes": 1564,
+      "sha256": "c34c130f3944fad0d58e0a822813dede0370216a43a02f730cae33f8e5ce9e3e"
+    },
+    {
+      "file": "kagami/lockup-horizontal-pink.svg",
+      "bytes": 1564,
+      "sha256": "b7f21251a8bb129fa11027aa0d16eb2c0ce1e694a5f9597b4a100b43689ccb56"
+    },
+    {
+      "file": "kagami/lockup-horizontal-white.svg",
+      "bytes": 1564,
+      "sha256": "5fa89801ccccce7b41ec94b6674a0cf0dafebc25a1639db0db962a3a31ab712d"
+    },
+    {
+      "file": "kagami/mark-small-outline-current.svg",
+      "bytes": 421,
+      "sha256": "d49f6f14042807aba841324a8ef224f9513d1f90ca93e3c943559afa73560dfe"
+    },
+    {
+      "file": "kagami/mark-small-outline-navy.svg",
+      "bytes": 416,
+      "sha256": "a0b34f43e6ab8b1696c10c6f98c40821c357e616af7e872fca273600a7252923"
+    },
+    {
+      "file": "kagami/mark-small-outline-pink.svg",
+      "bytes": 416,
+      "sha256": "ca8c592f9a7727bd095a32f42b1b238468afe2d702dff65043aa583757612a18"
+    },
+    {
+      "file": "kagami/mark-small-outline-white.svg",
+      "bytes": 416,
+      "sha256": "4dec49406e0e588186866252686306c3cce6f03f52373707cf9686e37c6d4b9d"
+    },
+    {
+      "file": "kagami/paths.json",
+      "bytes": 716,
+      "sha256": "64d86710df7ad6945416b39dd4b790659203bb3760ac73eb88dcf9d5e8e97765"
+    },
+    {
+      "file": "kagami/site.webmanifest",
+      "bytes": 477,
+      "sha256": "853840d470d7c308ee448ff0cf638f1aebc9f4ac3a0f6961fdb536f6b5becda0"
+    },
+    {
+      "file": "kagami/wordmark-current.svg",
+      "bytes": 1326,
+      "sha256": "9e9660fc06192542d93b08e3c4191e53b60dc10a929ac51da6a47f551895ce07"
+    },
+    {
+      "file": "kagami/wordmark-navy.svg",
+      "bytes": 1321,
+      "sha256": "b9549162e0cc35699fb1c853e871b0ebc143ca5aedebbab6881ad758f1bcfd78"
+    },
+    {
+      "file": "kagami/wordmark-pink.svg",
+      "bytes": 1321,
+      "sha256": "8910815569c59aed6efe62609de8dd367338cad4ad6a8b4a68f77d8693dcc23b"
+    },
+    {
+      "file": "kagami/wordmark-white.svg",
+      "bytes": 1321,
+      "sha256": "394bd1a69e8ee7c13a3b1d7dddeed8395e11c9c23bf51242eaac110a64320d00"
+    },
+    {
       "file": "print/README.md",
       "bytes": 1192,
       "sha256": "e002b28ebd02e687b477c45de5040a4716f749f97630a611305bc9fb2062ffcb"
@@ -1239,6 +1383,76 @@
       "file": "print/hikaru/mark-pink.pdf",
       "bytes": 882,
       "sha256": "0f912fa030f517c0aa3988a9244958ef2c301a57ac6feccef22ba1560b68856b"
+    },
+    {
+      "file": "print/kagami/icon-reversed.eps",
+      "bytes": 699,
+      "sha256": "9f6ef12f117da386014546939e60c658987150f8639459e4350b0f35b8ea8e3a"
+    },
+    {
+      "file": "print/kagami/icon-reversed.pdf",
+      "bytes": 922,
+      "sha256": "e583fd84905441e746b9f27aee6eaf24f1ab4be36d522e0afd25718dac00a8e8"
+    },
+    {
+      "file": "print/kagami/lockup-black.eps",
+      "bytes": 3368,
+      "sha256": "e6c0b19a3c3821c9cf21cc754b6720e3a0d551c31665ca159fbf5a48b2c98899"
+    },
+    {
+      "file": "print/kagami/lockup-black.pdf",
+      "bytes": 3081,
+      "sha256": "775689d446758ca91c19222ef3d6d4ef5c09ce3a1809438dc51acd78beb4eb9f"
+    },
+    {
+      "file": "print/kagami/lockup-navy.eps",
+      "bytes": 3368,
+      "sha256": "665db238f7e8b8e38658de81dc7484eb768b765feef35a0666a71f08669d509c"
+    },
+    {
+      "file": "print/kagami/lockup-navy.pdf",
+      "bytes": 3099,
+      "sha256": "c430675bf9c1cc163537d181666a1e91d31c4afde96e6ba108d4828962fe08a3"
+    },
+    {
+      "file": "print/kagami/lockup-pink.eps",
+      "bytes": 3368,
+      "sha256": "719944555b8313feec702347af3af3c56bbe081420b14402093c6f3968072b89"
+    },
+    {
+      "file": "print/kagami/lockup-pink.pdf",
+      "bytes": 3097,
+      "sha256": "ee7b4433b7b9a1ff1842c3b178deee62b9bf9c192fad79e26a425fa485fe3fe3"
+    },
+    {
+      "file": "print/kagami/mark-black.eps",
+      "bytes": 569,
+      "sha256": "d3f340762aa81bc1c0df9a4998d0fef99bcaff41d4b3951941b8aff8640155e8"
+    },
+    {
+      "file": "print/kagami/mark-black.pdf",
+      "bytes": 874,
+      "sha256": "b4b2da93365b1645bce3b3d3d8309bac4b4ed39ef5fd7de61519ec0e6e89af92"
+    },
+    {
+      "file": "print/kagami/mark-navy.eps",
+      "bytes": 569,
+      "sha256": "179c8db730e5fc32f42e1096987fa649221f3ce59ef098a46a1d52b846a4d8ca"
+    },
+    {
+      "file": "print/kagami/mark-navy.pdf",
+      "bytes": 883,
+      "sha256": "25a2066143d76257197c6bf4cda0ce39e32597394ba680edc679a0f45a62a48b"
+    },
+    {
+      "file": "print/kagami/mark-pink.eps",
+      "bytes": 569,
+      "sha256": "157e5f122ee3ba445d9d7eb7642bb69c5f037d1cf5d3a126b231b1835b51a8c0"
+    },
+    {
+      "file": "print/kagami/mark-pink.pdf",
+      "bytes": 882,
+      "sha256": "fbd49f019a83df16b9e519bc78cf2cba68fce9733d0c34a12bd5242ca8d9beb2"
     },
     {
       "file": "print/stationery/business-card.pdf",
@@ -1876,5 +2090,5 @@
       "sha256": "d038da28a75329b877e3af03dd4f2be4cacdc353ae42aa6d0682c1c0f29dd686"
     }
   ],
-  "digest": "37308f9ac97e9a4b2c79a5d5b6095924fdede8a24d7d602ec3b6d7fecaab423c"
+  "digest": "29153d6fcd60d04899bd13b6e3206c2b453d7240d8bbffeae2aef619179d9d4f"
 }
