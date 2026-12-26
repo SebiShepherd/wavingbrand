@@ -1,7 +1,7 @@
 # How a brand repository is built and changed
 
-Status: **research, nothing decided.** Read 2026-12-26. The sponsor decides the
-open questions at the end; until then no check and no rule is added.
+Status: **research.** Read 2026-12-26. It decides nothing itself; the proposal
+built on it is `docs/specs/0002-how-this-repository-works.md`.
 
 Question: how do others structure, check, change and release a repository whose
 product is generated brand assets, and which of that rests on a standard?
@@ -95,11 +95,8 @@ satisfy** is specific to brands, and kagami has nothing on it.
   [in the same way](https://forgejo.org/docs/latest/user/actions/reference/).
   It may be worth having for other reasons.
 
-## Open questions for the sponsor
+## What became of the open questions
 
-1. Where does the change process come from: kagami with the gates that do not
-   fit left out, or a short written process in this repository alone?
-2. May a check exist only if it names its basis: a standard, a platform rule, a
-   maintained tool, or a recorded decision of the sponsor?
-3. Is a visible change to a mark a major version? The sources disagree.
-4. Should print files meet PDF/X? This needs the printer's requirements.
+The sponsor answered them with one principle on 2026-12-26: a standard or
+practice where the research finds one, our own declared design where it does
+not. `docs/specs/0002-how-this-repository-works.md` applies it.
