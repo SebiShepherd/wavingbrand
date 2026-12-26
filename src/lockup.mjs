@@ -59,11 +59,14 @@ export function opticalLift(cut = STANDARD) {
   return (cy - cut.height / 2) * OPTICAL;
 }
 
-const el = (name, attrs, children = '') =>
-  `<${name} ${Object.entries(attrs)
+const el = (name, attrs, children = '') => {
+  // SVG paints an absent fill black, so a missing colour has to stop the build.
+  if ('fill' in attrs && !attrs.fill) throw new Error(`<${name}> has no fill colour`);
+  return `<${name} ${Object.entries(attrs)
     .filter(([, v]) => v !== undefined && v !== null)
     .map(([k, v]) => `${k}="${v}"`)
     .join(' ')}${children ? `>${children}</${name}>` : '/>'}`;
+};
 
 const round = (n) => Math.round(n * 1000) / 1000;
 
@@ -131,15 +134,23 @@ function compose({ width, height, placed }) {
   };
 }
 
-/** WAVING [mark] EYE. The original corporate lockup. */
+/** WAVING [mark] EYE. The standard lockup of a two-word name (docs/decisions.md D16). */
 export function lockupSplit(left, right, opts = {}) {
   return compose(row([type(left, opts), mark(opts), type(right, opts)], GAP * CAP));
 }
 
-/** [mark] WAVING EYE. For headers and anywhere under three cap heights tall. */
+/** [mark] HIKARU. The standard lockup of a one-word name, which has no middle to put the mark in. */
 export function lockupHorizontal(text, opts = {}) {
   return compose(row([mark(opts), type(text, opts)], GAP * CAP));
 }
+
+/**
+ * The lockup a product is shown with wherever nobody chose a form: print, the
+ * signature, the Open Graph card. A name that splits carries the mark in the
+ * split; any other carries it in front (docs/decisions.md D16).
+ */
+export const lockupStandard = (product, opts = {}) =>
+  product.split ? lockupSplit(...product.split, opts) : lockupHorizontal(product.wordmark, opts);
 
 /**
  * Mark over type, both centred. For square-ish space and avatars.

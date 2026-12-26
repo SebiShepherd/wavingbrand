@@ -46,16 +46,31 @@ export function textShape(text, capMm, x, y, cmyk, opts = {}) {
   };
 }
 
-/** A lockup: mark, one cap height of gap, then the name. Returns shapes and total width. */
-export function lockupShapes(text, capMm, x, y, cmyk) {
+/**
+ * The product's standard lockup, one cap height between mark and type: the mark
+ * inside a name that splits, in front of any other (docs/decisions.md D16).
+ * Returns shapes and total width.
+ */
+export function lockupShapes(product, capMm, x, y, cmyk) {
   const markW = (STANDARD.height / 9) * capMm; // the mark is 32 ninths tall, a cap is nine
   const gap = capMm;
-  const t = textShape(text, capMm, x + markW + gap, y + (markW - capMm) / 2, cmyk);
-  return {
-    shapes: [markShape(markW, x, y, cmyk), t.shape],
-    width: markW + gap + t.width,
-    height: markW,
+  const [before, after] = product.split ?? [null, product.wordmark];
+  const shapes = [];
+  let at = x;
+  const word = (text) => {
+    // y is the baseline, so half the spare height plus one cap centres the capitals.
+    const t = textShape(text, capMm, at, y + (markW + capMm) / 2, cmyk);
+    shapes.push(t.shape);
+    at += t.width;
   };
+  if (before) {
+    word(before);
+    at += gap;
+  }
+  shapes.push(markShape(markW, at, y, cmyk));
+  at += markW + gap;
+  word(after);
+  return { shapes, width: at - x, height: markW };
 }
 
 const A4 = { width: 210, height: 297 };
@@ -97,7 +112,7 @@ function row(items, { x, y, cap, gap, cmyk, limit }) {
  * navy front can be cut anywhere in that band without a white sliver appearing.
  * Nothing that has to be read sits closer than 6 mm to the trim.
  */
-export function businessCard() {
+export function businessCard(company) {
   const w = (CARD.width + BLEED * 2) * MM;
   const h = (CARD.height + BLEED * 2) * MM;
   const trim = BLEED * MM;
@@ -117,7 +132,7 @@ export function businessCard() {
   const margin = BLEED + 6;
   const cap = 2.1;
   const leading = 3.4;
-  const lock = lockupShapes('WAVING EYE', 2.6, margin, margin, CMYK.navy);
+  const lock = lockupShapes(company, 2.6, margin, margin, CMYK.navy);
   const block = stack(
     [card.name, card.role, '', card.email, card.phone, card.web, ...card.address],
     { x: margin, y: margin + lock.height + 5, cap, leading, cmyk: CMYK.navy },
@@ -134,10 +149,10 @@ export function businessCard() {
  * The foot is measured rather than stepped. Laying five fields at a fixed
  * interval is how the first version put the phone number on top of the address.
  */
-export function letterhead() {
+export function letterhead(company) {
   const margin = 20;
   const width = A4.width - margin * 2;
-  const lock = lockupShapes('WAVING EYE', 3.4, margin, margin, CMYK.navy);
+  const lock = lockupShapes(company, 3.4, margin, margin, CMYK.navy);
   const details = [card.name, card.email, card.phone, card.web, card.address.join(', ')].filter(Boolean);
 
   let cap = 2.4;

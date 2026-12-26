@@ -324,7 +324,7 @@
       "target": "og",
       "file": "hikaru/og-1200x630.png",
       "type": "image/png",
-      "sha256": "07a8540c163826d8f1ff83be02675cb2c3a85db71f58a3ba41e093f9e8f4be87"
+      "sha256": "1d27ce99e3cf8ac9be20ec38b3845e57d94d1c1c19758e13913e0d73f71f9c34"
     },
     {
       "product": "kagami",
@@ -552,38 +552,6 @@
     },
     {
       "product": "wavingeye",
-      "form": "lockup-horizontal",
-      "variant": "navy",
-      "file": "wavingeye/lockup-horizontal-navy.svg",
-      "type": "image/svg+xml",
-      "sha256": "79d0b748d67389736ee6d0b6cb84a62a93f2d7bf1c9623e331b84a31eabd1d67"
-    },
-    {
-      "product": "wavingeye",
-      "form": "lockup-horizontal",
-      "variant": "pink",
-      "file": "wavingeye/lockup-horizontal-pink.svg",
-      "type": "image/svg+xml",
-      "sha256": "cca91935bd377cce30f4bb1ab6a5283a788a159c1b21cfcf4617a73e619d5596"
-    },
-    {
-      "product": "wavingeye",
-      "form": "lockup-horizontal",
-      "variant": "white",
-      "file": "wavingeye/lockup-horizontal-white.svg",
-      "type": "image/svg+xml",
-      "sha256": "db9acf474498143a3278f34992ff4491db1b31a6efdb9f37e87b0be84f74ab71"
-    },
-    {
-      "product": "wavingeye",
-      "form": "lockup-horizontal",
-      "variant": "current",
-      "file": "wavingeye/lockup-horizontal-current.svg",
-      "type": "image/svg+xml",
-      "sha256": "4574223a707fc3f13bdb119cf11e5d0c48a249fd5011c312fbb170138636f45b"
-    },
-    {
-      "product": "wavingeye",
       "form": "lockup-stacked",
       "variant": "navy",
       "file": "wavingeye/lockup-stacked-navy.svg",
@@ -714,7 +682,7 @@
       "target": "og",
       "file": "wavingeye/og-1200x630.png",
       "type": "image/png",
-      "sha256": "82e2912cf82aac18defb14fba9b256fff2d21963bfa5b7865fdc87dfa70ed206"
+      "sha256": "193d93996a83f76eefbe9066ebe9dab4784619c233a22ef6a893b19b757195a2"
     },
     {
       "product": "wavingeye",
@@ -966,8 +934,8 @@
   "files": [
     {
       "file": "email/signature-lockup@2x.png",
-      "bytes": 5931,
-      "sha256": "d4411d7c0c9cadb0db8d9d2930f76ae0ab7bca9bf9e9133c7ffc32888f9b12d1"
+      "bytes": 6416,
+      "sha256": "2fbb1533c9a9a2cd9bf1550e22b12cae1bea8f8281a96f2c9400c35404055724"
     },
     {
       "file": "email/signature.html",
@@ -1196,8 +1164,8 @@
     },
     {
       "file": "hikaru/og-1200x630.png",
-      "bytes": 10356,
-      "sha256": "07a8540c163826d8f1ff83be02675cb2c3a85db71f58a3ba41e093f9e8f4be87"
+      "bytes": 10521,
+      "sha256": "1d27ce99e3cf8ac9be20ec38b3845e57d94d1c1c19758e13913e0d73f71f9c34"
     },
     {
       "file": "hikaru/paths.json",
@@ -1311,8 +1279,8 @@
     },
     {
       "file": "print/README.md",
-      "bytes": 1192,
-      "sha256": "e002b28ebd02e687b477c45de5040a4716f749f97630a611305bc9fb2062ffcb"
+      "bytes": 1230,
+      "sha256": "4feb5c4b49735b8eb826e03c59dad34fe3cb130c171c664ab1dfb4db60a0f6b7"
     },
     {
       "file": "print/hikaru/icon-reversed.eps",
@@ -1326,33 +1294,33 @@
     },
     {
       "file": "print/hikaru/lockup-black.eps",
-      "bytes": 3014,
-      "sha256": "f28409e3e26b0efb6c1c016dd5221244251b5eb8d64484cf74d1621d411bd324"
+      "bytes": 3016,
+      "sha256": "6372d3da6b20457c8af0a7a3794f51e08e8d387b4e078253ee5ae5225b15cde4"
     },
     {
       "file": "print/hikaru/lockup-black.pdf",
-      "bytes": 2758,
-      "sha256": "e298d25f6fad601d8dfa36506cc3c4d8da269ca9a764fc3dd2e0ca1ffdf5a3d7"
+      "bytes": 2760,
+      "sha256": "9e9b45a43f98aadc7b730f97530c8f169556f2d6775386bde6a039833783d3c0"
     },
     {
       "file": "print/hikaru/lockup-navy.eps",
-      "bytes": 3014,
-      "sha256": "b4492747677ccc80ef23eae4a0191c764f671df2c0a36b1f4248e86059ce90ed"
+      "bytes": 3016,
+      "sha256": "810475a0e8cf7d9094d43ac74b84ad34df35f3ea330091de4498a02b5f540576"
     },
     {
       "file": "print/hikaru/lockup-navy.pdf",
-      "bytes": 2776,
-      "sha256": "08ee52b699d904daa98276aea6bff14ff948f87b2bfce4770f3fb91e49880501"
+      "bytes": 2778,
+      "sha256": "ff4f03974c506732b9967cbb2d5a6e767f29f439fd4fe25de7a7973091cffff1"
     },
     {
       "file": "print/hikaru/lockup-pink.eps",
-      "bytes": 3014,
-      "sha256": "e31d20e3fa8d8e4e822f201cb073a347f08bc16723fef835f876ef83a0983c1f"
+      "bytes": 3016,
+      "sha256": "6588a1d8f797dc3f6c52f22db11ecd0aa7b405324eb3fbe5541c04b5d84aafc0"
     },
     {
       "file": "print/hikaru/lockup-pink.pdf",
-      "bytes": 2774,
-      "sha256": "473a2a536864de5948e6e1f619269c102de14892f26f0d1c80394b1a192179a5"
+      "bytes": 2776,
+      "sha256": "ca1972442a5652ef8529727d62285f1b8333e70b6efd18b321504b189379e052"
     },
     {
       "file": "print/hikaru/mark-black.eps",
@@ -1396,33 +1364,33 @@
     },
     {
       "file": "print/kagami/lockup-black.eps",
-      "bytes": 3368,
-      "sha256": "e6c0b19a3c3821c9cf21cc754b6720e3a0d551c31665ca159fbf5a48b2c98899"
+      "bytes": 3379,
+      "sha256": "898f1594e89a1c7ac36a2b06d2a89c63414d7cff683e7740353b7be4ec30dac3"
     },
     {
       "file": "print/kagami/lockup-black.pdf",
-      "bytes": 3081,
-      "sha256": "775689d446758ca91c19222ef3d6d4ef5c09ce3a1809438dc51acd78beb4eb9f"
+      "bytes": 3092,
+      "sha256": "0e8309932336aef51dc272a4f1db32fa0082c81073c7dbd6e28147c768bc1c76"
     },
     {
       "file": "print/kagami/lockup-navy.eps",
-      "bytes": 3368,
-      "sha256": "665db238f7e8b8e38658de81dc7484eb768b765feef35a0666a71f08669d509c"
+      "bytes": 3379,
+      "sha256": "2d55fc75669548695f1a0baf21c7afe7f55c3479f943d63cf964ae3031e227fc"
     },
     {
       "file": "print/kagami/lockup-navy.pdf",
-      "bytes": 3099,
-      "sha256": "c430675bf9c1cc163537d181666a1e91d31c4afde96e6ba108d4828962fe08a3"
+      "bytes": 3110,
+      "sha256": "f07f9688dcfeb6de00d4331584f5a038906867e360d566397ae3d4496bb244be"
     },
     {
       "file": "print/kagami/lockup-pink.eps",
-      "bytes": 3368,
-      "sha256": "719944555b8313feec702347af3af3c56bbe081420b14402093c6f3968072b89"
+      "bytes": 3379,
+      "sha256": "1d7528e9ef2d04d1e8b1182b5d794a5f2bc5150ee187279885ff809e437f62bd"
     },
     {
       "file": "print/kagami/lockup-pink.pdf",
-      "bytes": 3097,
-      "sha256": "ee7b4433b7b9a1ff1842c3b178deee62b9bf9c192fad79e26a425fa485fe3fe3"
+      "bytes": 3108,
+      "sha256": "d3cdc40bc88674569c574bb749f5ce394c293b178cb5feeb2818b0f8565deed9"
     },
     {
       "file": "print/kagami/mark-black.eps",
@@ -1456,13 +1424,13 @@
     },
     {
       "file": "print/stationery/business-card.pdf",
-      "bytes": 67254,
-      "sha256": "4e2966e4749fcb62fd73d520a30a6c156725fb6bcde1bb758e3f72d989c6eb6f"
+      "bytes": 67198,
+      "sha256": "1e1eba9918656eb18fd69722845814bb7d6ce446f6bd0b566853525fbd2d2fb1"
     },
     {
       "file": "print/stationery/letterhead-a4.pdf",
-      "bytes": 64701,
-      "sha256": "0030ef7422e2efecd08912ea5b7259a6818ea20fac563369d598f78e63962374"
+      "bytes": 64721,
+      "sha256": "bba9837a0eab3a19522759cfe3a23d7b6bbdcaed3490ce22a1ad39cdf7208730"
     },
     {
       "file": "print/wavingeye/icon-reversed.eps",
@@ -1476,33 +1444,33 @@
     },
     {
       "file": "print/wavingeye/lockup-black.eps",
-      "bytes": 4058,
-      "sha256": "a56db1d38d86c87d55c9c97db86544aa9dc8ffe0c16ddbfb6801478912cd1f22"
+      "bytes": 4080,
+      "sha256": "67ccbf19f98aa36de07e922d5be82aff46cd754c65d54446814e2db0d0e77831"
     },
     {
       "file": "print/wavingeye/lockup-black.pdf",
-      "bytes": 3605,
-      "sha256": "685d5a6d1a9d98a5ee01ad3636b39575270c87e02ea725395db5a71e3e9f69a6"
+      "bytes": 3589,
+      "sha256": "12857b1dae367a7959de2a004274dabdd040c47d1f384bfd5045f5e9c8437276"
     },
     {
       "file": "print/wavingeye/lockup-navy.eps",
-      "bytes": 4058,
-      "sha256": "546bd643872fa0cc55a63a222ef1d180bbede143e34d06f1f372ccdbeb986a91"
+      "bytes": 4080,
+      "sha256": "7051c2f22a1c6128ec58291bc22674f20805c55bdcb4f8695fd0644a75da79ff"
     },
     {
       "file": "print/wavingeye/lockup-navy.pdf",
-      "bytes": 3623,
-      "sha256": "05668522de31916a94961c614976054965f949c84c77e17b015ef10a316c0f02"
+      "bytes": 3616,
+      "sha256": "e8467b2c2ddb457053dcfb895f6a52b279abe6c0e2d36374b0a4e25a39c3d3ce"
     },
     {
       "file": "print/wavingeye/lockup-pink.eps",
-      "bytes": 4058,
-      "sha256": "7df687d37b3cd20a3d87b9b0bae94a6c0bcb0d821a52177cbb0ea28eeb5daeb3"
+      "bytes": 4080,
+      "sha256": "09960bc4b5b02bfec18f9a5ece5e77fdd0eb2d1e2a8510f4e794b923e6b3159b"
     },
     {
       "file": "print/wavingeye/lockup-pink.pdf",
-      "bytes": 3621,
-      "sha256": "2f6146ad34203ad9e914da32d36457d1a8d9420267727e10cf243b11cbd423c8"
+      "bytes": 3613,
+      "sha256": "d37a195f16331ec5f5e29fb6602571f1840648675e3911a3b311541cbdaaa226"
     },
     {
       "file": "print/wavingeye/mark-black.eps",
@@ -1546,33 +1514,33 @@
     },
     {
       "file": "print/wavingpanel/lockup-black.eps",
-      "bytes": 4933,
-      "sha256": "be6b4b49f2450a9086d305e593afc4f02b865e53a0971ce3c412d0fb2589cd51"
+      "bytes": 4951,
+      "sha256": "b7360b758d1e4811d6b81af0455c8c152cca104b44264143496c48cbb133c9d6"
     },
     {
       "file": "print/wavingpanel/lockup-black.pdf",
-      "bytes": 4627,
-      "sha256": "81d441d3829f051df812eb83fc48560f1e38ad37ae12bdd9ce966b887242b3b4"
+      "bytes": 4645,
+      "sha256": "039bfa117d345435449d4ab0e24353c61e8f105272940f62044b209dae0d3ecf"
     },
     {
       "file": "print/wavingpanel/lockup-navy.eps",
-      "bytes": 4933,
-      "sha256": "cbce9e030c434d5dd533817f8d94eb29af2abf8fe3e17c0050b4a95a92f0e029"
+      "bytes": 4951,
+      "sha256": "980add2cbc5022ba45608b2703540131ce4ee5c9955b6ad13adb674919fa7459"
     },
     {
       "file": "print/wavingpanel/lockup-navy.pdf",
-      "bytes": 4645,
-      "sha256": "41e21427284627e16c3a0959115d39c64d8f520bebb1a2053ef51594b72cf052"
+      "bytes": 4663,
+      "sha256": "209106f8fae780c976ddc6a5b69bb611d7563f5653d672453a606f85bccca915"
     },
     {
       "file": "print/wavingpanel/lockup-pink.eps",
-      "bytes": 4933,
-      "sha256": "382e87b54bda942934f1b199a2db2f9b97fa3b2a7ec3bceb9a1d7c04867e421d"
+      "bytes": 4951,
+      "sha256": "55f91ae7d6ea8154bccec9aa9f6194050206b30df7cad05cb979d757bcbec6ef"
     },
     {
       "file": "print/wavingpanel/lockup-pink.pdf",
-      "bytes": 4643,
-      "sha256": "8d71fe91c152aa46267e73da942bc7ea0579e6a25f991b7c8fb0fc0fe53e019b"
+      "bytes": 4661,
+      "sha256": "c69e9b8f28ab3b7a9f193a86d2dddc7dac13c6943aea003c1f3fb16e8a65fdfc"
     },
     {
       "file": "print/wavingpanel/mark-black.eps",
@@ -1708,26 +1676,6 @@
       "file": "wavingeye/head.html",
       "bytes": 285,
       "sha256": "a45c34f9f287340d4cd332615ce85a77cc657409afa5446bb9e351176015ab8f"
-    },
-    {
-      "file": "wavingeye/lockup-horizontal-current.svg",
-      "bytes": 1865,
-      "sha256": "4574223a707fc3f13bdb119cf11e5d0c48a249fd5011c312fbb170138636f45b"
-    },
-    {
-      "file": "wavingeye/lockup-horizontal-navy.svg",
-      "bytes": 1855,
-      "sha256": "79d0b748d67389736ee6d0b6cb84a62a93f2d7bf1c9623e331b84a31eabd1d67"
-    },
-    {
-      "file": "wavingeye/lockup-horizontal-pink.svg",
-      "bytes": 1855,
-      "sha256": "cca91935bd377cce30f4bb1ab6a5283a788a159c1b21cfcf4617a73e619d5596"
-    },
-    {
-      "file": "wavingeye/lockup-horizontal-white.svg",
-      "bytes": 1855,
-      "sha256": "db9acf474498143a3278f34992ff4491db1b31a6efdb9f37e87b0be84f74ab71"
     },
     {
       "file": "wavingeye/lockup-split-current.svg",
@@ -1871,8 +1819,8 @@
     },
     {
       "file": "wavingeye/og-1200x630.png",
-      "bytes": 12195,
-      "sha256": "82e2912cf82aac18defb14fba9b256fff2d21963bfa5b7865fdc87dfa70ed206"
+      "bytes": 12689,
+      "sha256": "193d93996a83f76eefbe9066ebe9dab4784619c233a22ef6a893b19b757195a2"
     },
     {
       "file": "wavingeye/paths.json",
@@ -2090,5 +2038,5 @@
       "sha256": "d038da28a75329b877e3af03dd4f2be4cacdc353ae42aa6d0682c1c0f29dd686"
     }
   ],
-  "digest": "29153d6fcd60d04899bd13b6e3206c2b453d7240d8bbffeae2aef619179d9d4f"
+  "digest": "661afbacf1c6b86799953e7d7b6db46af4b8eb9207cd7fdfcc5b2e4a772cb8f9"
 }
