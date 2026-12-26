@@ -32,6 +32,11 @@
       "kind": "chosen",
       "source": "The render width every baseline is compared at. Large enough that a third of a ninth is a pixel, small enough that 84 committed PNGs stay reviewable in a diff. Nothing depends on the exact figure."
     },
+    "src/baseline.mjs:PRINT_WIDTH": {
+      "value": 800,
+      "kind": "chosen",
+      "source": "The render width every print page is compared at. Picked by the building agent on 2026-12-26 so that the smallest type on the A4 letterhead, 2.4 mm capitals, is still nine pixels high. Nothing else depends on the exact figure."
+    },
     "src/mark.mjs:HORIZONTAL": {
       "value": 0.932,
       "kind": "measured",

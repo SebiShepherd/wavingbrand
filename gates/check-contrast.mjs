@@ -1,9 +1,12 @@
 /**
  * Nothing ships in a pair that cannot be seen.
  *
- * WCAG 2.2 asks 3:1 of a graphical object against its background and 4.5:1 of
- * text. White on the brand pink is 3.87:1, which is why the pink icon is legal
- * and pink cannot carry white text (docs/asset-audit.md section 3).
+ * Every boxed mark keeps 3:1 against its box. WCAG 2.2 asks that of graphics
+ * and exempts logos; we hold the mark to it by our own choice. White on the
+ * brand pink is 3.87:1, which is why the pink icon is allowed and pink cannot
+ * carry white text (docs/asset-audit.md section 3).
+ *
+ * Basis: decision D18. Not WCAG, which exempts logos from contrast.
  */
 import { readFileSync } from 'node:fs';
 import { walk, contrast, report, DIST } from './lib.mjs';

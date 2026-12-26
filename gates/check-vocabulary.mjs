@@ -7,6 +7,8 @@
  * and a product that follows it will still ship a 3:1 label.
  *
  * So it is solved at several hues, warm and cool, and audited.
+ *
+ * Basis: standard, WCAG 2.2 success criteria 1.4.3 and 1.4.11, and decision D12.
  */
 import { solve, audit } from '../src/theme.mjs';
 import { report } from './lib.mjs';

@@ -5,6 +5,8 @@
  * mask, and a maskable icon the inner 80%. The original artwork put the mark at
  * 50.9% of its canvas, which puts the bounding box corners 8% outside the
  * adaptive circle (docs/asset-audit.md section 6).
+ *
+ * Basis: platform, Android adaptive icons and the W3C manifest's maskable icons, and decision D5.
  */
 import { readFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';

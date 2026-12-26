@@ -5,6 +5,8 @@
  * 1343 canvas in one case, so anything that centred them showed the logo pushed
  * left (docs/asset-audit.md section 4.4). And all five painted an opaque
  * background, which is why none of them could be placed on a colour.
+ *
+ * Basis: decision D19.
  */
 import { readFileSync } from 'node:fs';
 import { walk, raster, alphaAt, inkBox, report, DIST } from './lib.mjs';

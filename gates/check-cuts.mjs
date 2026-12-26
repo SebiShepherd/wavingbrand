@@ -11,6 +11,8 @@
  *
  * Measured from the shipped files rather than from the source that wrote them,
  * because a build that names the wrong cut would pass a check of its own intent.
+ *
+ * Basis: decision D3.
  */
 import { readFileSync } from 'node:fs';
 import { STANDARD, SMALL, width as W } from '../src/mark.mjs';

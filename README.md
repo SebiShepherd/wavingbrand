@@ -258,10 +258,9 @@ Each one exists because of a defect in the original artwork.
 | `check-provenance`   | a tuned number with no recorded origin, or one that moved without a new one |
 | `check-safe-zones`   | ink outside an Android or maskable crop, measured on the shipped PNG       |
 | `check-tight-bounds` | dead space, opaque backgrounds, colliding ids, fixed widths                |
-| `check-baselines`    | a change that keeps every ratio valid and still draws something else       |
+| `check-baselines`    | a change that keeps every ratio valid and still draws something else, print pages included |
 | `check-print`        | a missing CMYK build, or a print file that carries RGB                     |
 | `check-vocabulary`   | a lightness ladder that cannot be solved into a compliant theme            |
-| `check-workflows`    | a workflow that does not parse, so no gate runs at all                     |
 | `check-dist-clean`   | a file in `dist/` edited by hand                                           |
 
 ## kagami

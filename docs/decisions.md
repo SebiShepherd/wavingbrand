@@ -6,6 +6,9 @@ archaeology exercise.
 
 ## D1 The repository is private, and the licences split
 
+Status: superseded by D17 where it says private and unlicensed. The split
+between code and marks stands.
+
 `package.json` is `private: true` and `UNLICENSED`. Distribution is by git tag
 and a GitHub Release rather than by public npm.
 
@@ -191,7 +194,9 @@ every ratio valid passes all of them while drawing something else: moving
 token it also changed, and every render moves.
 
 So every shipped SVG is rendered once at 320 px through resvg, deterministically,
-and the render is committed to `baselines/`. A deviation then arrives as a
+and the render is committed to `baselines/`. Since 2026-12-26 every page of a
+print PDF is too, at 800 px through pdf.js, from the file as it ships (spec
+0002, K3). A deviation then arrives as a
 reviewable image diff in the same pull request as the change that caused it,
 which is the only form in which anybody actually looks at one.
 
@@ -468,3 +473,58 @@ of colours, and an absent fill is black in SVG. Serialising a piece without its
 fill is now an error. It also centres the type on the mark in every print
 file: `lockupShapes` took the baseline for the top of the capitals, so the name
 stood one cap height too high in all of them.
+
+## D17 The repository is public
+
+The repository is public so that a product can install the mark and load it
+from a CDN without a credential. The code is Apache-2.0 and the marks are
+reserved, as `NOTICE` says. Supersedes the first paragraph of D1.
+
+**Cost:** everything here is readable, including the CI logs.
+
+## D18 The mark keeps 3:1 against its box, by our own choice
+
+WCAG 2.2 asks 3:1 of a graphic and exempts logos: "Logos are exempted from
+contrast requirements"
+(<https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html>, read
+2026-12-26). `check-contrast` used to name WCAG as its reason, which was wrong.
+The floor stays, because a mark nobody can see does not identify anybody.
+
+**Cost:** a pairing below 3:1 cannot ship, even one that would be allowed.
+
+## D19 The canvas is the artwork
+
+An SVG here has a viewBox tight on its ink, no background unless it is a boxed
+form, and no ids. Two of the original files carried empty space on one side, so
+anything that centred them showed the logo off centre, and all of them painted
+a background (docs/asset-audit.md section 4.4).
+
+**Cost:** clear space around the logo is the user's job.
+
+## D20 A tuned number says where it came from
+
+A number somebody picked is listed in `brand/tokens/provenance.json` with who
+looked and when, or that nobody has. Twice a picked number here had grown a
+reason that read like a finding. The register cannot tell whether a reason is
+true; it refuses a number without one.
+
+**Cost:** changing such a number means answering the question again.
+
+## D21 A copy of a file can be checked against its release
+
+`dist/manifest.json` lists every file with its SHA-256 and the release it
+belongs to. A product that copied files can then ask with one request whether
+its copy is current, instead of fetching every file.
+
+**Cost:** the version in `package.json` is raised with every release, or the
+list names the wrong one, as it did until v0.5.0.
+
+## D22 `dist/` is committed and is what the build produces
+
+Generated files are in git, so a CDN serves them by tag and a change to an
+asset shows in the pull request that causes it. CI rebuilds them and refuses a
+difference. No other brand repository was found that says which way it does
+this; it is our own choice (spec 0002, S1, S3 and S4).
+
+**Cost:** larger pull requests, and a build that has to give the same bytes
+everywhere.
