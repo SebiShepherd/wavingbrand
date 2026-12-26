@@ -1,6 +1,6 @@
 {
   "name": "@wavingeye/brand",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
   "description": "The WavingEye brand as parameters and a build.",
   "type": "module",

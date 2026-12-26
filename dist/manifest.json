@@ -930,7 +930,7 @@
     "js": "tokens/color.js",
     "types": "tokens/color.d.ts"
   },
-  "version": "0.1.0",
+  "version": "0.5.0",
   "files": [
     {
       "file": "email/signature-lockup@2x.png",
