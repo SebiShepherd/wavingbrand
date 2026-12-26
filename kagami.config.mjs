@@ -19,33 +19,35 @@
  * itself. `visual.comparedPatterns` exists because of that.
  */
 export default {
+  /** Whose review counts as the approval of a specification or a rule. */
+  sponsors: ['SebiShepherd'],
+
+  /** The commit these gates were adopted at; history before it is not judged. */
+  adoptedAt: '3e86a73a8bc50971726a0d5a155308535202aa1e',
+
   /**
-   * What a file *is*. Order matters: first match wins.
-   *
-   * A surface here is not a screen. It is a thing a change can move that
-   * somebody would look at separately: the shape of the mark, the colours, the
-   * arrangements those two make, what goes to a printer, and the page that
-   * explains all of it.
+   * No screens. A surface is a screen somebody uses, and this repository draws
+   * files; its one page, the guidelines, is generated from them. What a change
+   * to the artwork owes is in docs/specs/0002-how-this-repository-works.md.
    */
-  surfaces: [
-    [/^brand\/tokens\/geometry\.json$/, 'mark'],
-    [/^src\/mark\.mjs$/, 'mark'],
-    [/^brand\/tokens\/(color|vocabulary)\.json$/, 'colour'],
-    [/^src\/(theme|emit)\.mjs$/, 'colour'],
-    [/^tools\/(tokens|theme)\.mjs$/, 'colour'],
-    [/^src\/(lockup|wordmark)\.mjs$/, 'lockups'],
-    [/^brand\/(products|themes)\//, 'lockups'],
-    [/^brand\/tokens\/typography\.json$/, 'lockups'],
-    [/^src\/(print|pdf|path)\.mjs$/, 'print'],
-    [/^brand\/(stationery|tokens\/print\.json)/, 'print'],
-    [/^src\/docs\.mjs$/, 'guidelines'],
-  ],
+  surfaces: [],
 
   /**
    * Code no single surface owns. The build reaches every asset, so a change to
    * it can move any of them, and a run is not narrowed by one.
    */
   shared: [
+    /^brand\/tokens\/geometry\.json$/,
+    /^src\/mark\.mjs$/,
+    /^brand\/tokens\/(color|vocabulary)\.json$/,
+    /^src\/(theme|emit)\.mjs$/,
+    /^tools\/(tokens|theme)\.mjs$/,
+    /^src\/(lockup|wordmark)\.mjs$/,
+    /^brand\/(products|themes)\//,
+    /^brand\/tokens\/typography\.json$/,
+    /^src\/(print|pdf|path)\.mjs$/,
+    /^brand\/(stationery|tokens\/print\.json)/,
+    /^src\/docs\.mjs$/,
     /^src\/(build|svg|tokens|baseline)\.mjs$/,
     /^brand\/fonts\//,
     // The lockfile belongs here rather than in `ignored`, and the reason is
@@ -70,6 +72,8 @@ export default {
    */
   ignored: [
     /^docs\//,
+    /^dist\//,
+    /^prototypes\//,
     /^\.github\//,
     /\.md$/,
     /\.test\.mjs$/,

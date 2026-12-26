@@ -1,0 +1,28 @@
+name: Pull request description
+
+# `edited` too: the description is judged, and GitHub runs pull_request
+# workflows only on opened, synchronize and reopened by default.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  description:
+    name: pull request description
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - id: kagami
+        uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - if: steps.kagami.outputs.available == 'true'
+        run: node "$RUNNER_TEMP/kagami/gates/check-pr-description.mjs"
