@@ -282,10 +282,10 @@ Playwright: no browser, resvg renders, its own pixel diff. `visual.comparedPatte
 exists because of that, and the three patterns here are the three states the
 gate reports.
 
-Running the harness itself needs kagami pinned as a dependency, which is not
-done: kagami is private and consumed over `git+ssh`, so a public repository
-would need a deploy key in its secrets to install it. The config is correct and
-unused until then, and calling this repository "wired to kagami" overstates it.
+CI runs kagami's gates at the version named in `.github/actions/kagami/action.yml`.
+kagami is private, so the version is not in `package.json`: nobody needs kagami
+to use, build or test this repository. A pull request from a fork gets no
+secrets, so there the gates are skipped and say so.
 
 One of kagami's gates was worth having anyway, so its rule is implemented here
 rather than imported. `check-research` refuses a change to a normative file that
