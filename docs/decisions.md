@@ -154,8 +154,8 @@ Seven forms, because the two that existed cannot cover the space:
 | mark, small cut    | 1.13:1 | the favicon family, every size          |
 | mark, outline      | 1:1    | single-colour and engraved reproduction |
 | wordmark           | 9.96:1 | running headers, documents             |
-| lockup split       | 4.14:1 | the original corporate lockup          |
-| lockup horizontal  | 4.08:1 | site headers, email signatures         |
+| lockup split       | 4.14:1 | the standard for a two-word name (D16) |
+| lockup horizontal  | varies | the standard for a one-word name (D16) |
 | lockup stacked     | 0.80:1 | square and portrait space              |
 | boxed icon         | 1:1    | app icons, product tiles               |
 | boxed lockup       | 3.4:1  | a product beside the company mark      |
@@ -429,3 +429,42 @@ a different generator, the loudness is the same, -16.2 LUFS integrated with a
 **Cost:** an MP4 in git, about 0.4 MB, replaced whenever the intro changes. And
 a change to the intro is not reviewable as a pixel diff the way a mark change
 is; the keyframe sheet is the closest thing, and it changes in the same commit.
+
+## D16 The mark stands between WAVING and EYE, everywhere
+
+WavingEye had two lockups and no rule for choosing. D8 called the split one
+"the original corporate lockup" and gave headers and signatures to the
+horizontal one, while the build used the horizontal one for the card, the
+letterhead, the print files, the signature and the Open Graph card.
+
+**The decision:** the split lockup is the standard, on every surface, and the
+horizontal form no longer exists for WavingEye. Sebastian decided this on
+2026-12-26, because he does not like the space the horizontal form leaves in
+the name. That space is 0.79 cap heights wide and the gap between mark and
+type is 1, so the row reads as three parts rather than as a mark and a name.
+The split form puts the mark where the space was.
+
+A name of one word has no such place, so Hikaru, WavingPanel and kagami keep
+the mark in front. `lockupStandard` and `lockupShapes` read which case applies
+from `split` in the product file, and the build refuses a form that a product
+does not have.
+
+Where the split lockup is too wide, the stacked lockup or the mark alone takes
+its place. This is about how the logo is composed, not about where it goes on
+a page: a site header still carries the whole lockup on the left, because
+users failed to reach the homepage in one click about six times as often with
+a centred logo (Nielsen Norman Group,
+<https://www.nngroup.com/articles/centered-logos/>). No study of a mark placed
+between two words was found, for or against; this one is a judgement.
+
+**Cost:** WAVING is longer than EYE, so the mark sits 12.7 % of the lockup's
+width to the right of its centre, which shows on a centred layout. Equal gaps
+were kept over a centred mark. A file named `lockup-horizontal-*` is gone from
+`dist/wavingeye/`; the releases up to v0.4.0 still have it.
+
+The same change repairs the Open Graph cards, which drew every product's
+lockup in black on navy: `ogCard` passed a colour where a piece expects a set
+of colours, and an absent fill is black in SVG. Serialising a piece without its
+fill is now an error. It also centres the type on the mark in every print
+file: `lockupShapes` took the baseline for the top of the capitals, so the name
+stood one cap height too high in all of them.

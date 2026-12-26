@@ -15,7 +15,7 @@ values in that file and rebuild. Nothing else changes.
 | File | For |
 | ---- | --- |
 | `<product>/mark-*.pdf`, `.eps` | the mark alone, one colour |
-| `<product>/lockup-*.pdf`, `.eps` | mark and name, one cap height apart |
+| `<product>/lockup-*.pdf`, `.eps` | mark and name, one cap height apart; the mark sits inside a two-word name |
 | `<product>/icon-reversed.*` | the mark knocked out of a navy field |
 | `stationery/business-card.pdf` | 85 x 55 mm, 3 mm bleed, TrimBox set |
 | `stationery/letterhead-a4.pdf` | A4, 20 mm margin |

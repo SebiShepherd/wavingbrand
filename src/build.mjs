@@ -15,6 +15,7 @@ import {
   type as typePiece,
   lockupSplit,
   lockupHorizontal,
+  lockupStandard,
   lockupStacked,
   boxedIcon,
   boxedLockup,
@@ -94,7 +95,7 @@ values in that file and rebuild. Nothing else changes.`}
 | File | For |
 | ---- | --- |
 | \`<product>/mark-*.pdf\`, \`.eps\` | the mark alone, one colour |
-| \`<product>/lockup-*.pdf\`, \`.eps\` | mark and name, one cap height apart |
+| \`<product>/lockup-*.pdf\`, \`.eps\` | mark and name, one cap height apart; the mark sits inside a two-word name |
 | \`<product>/icon-reversed.*\` | the mark knocked out of a navy field |
 | \`stationery/business-card.pdf\` | 85 x 55 mm, 3 mm bleed, TrimBox set |
 | \`stationery/letterhead-a4.pdf\` | A4, 20 mm margin |
@@ -141,7 +142,8 @@ function forms(product) {
     'mark-outline': () => mark({ style: 'outline' }),
     wordmark: () => typePiece(product.wordmark),
     'lockup-split': product.split ? () => lockupSplit(product.split[0], product.split[1]) : null,
-    'lockup-horizontal': () => lockupHorizontal(product.wordmark),
+    // Null for a split name, so listing the form is refused rather than built (D16).
+    'lockup-horizontal': product.split ? null : () => lockupHorizontal(product.wordmark),
     'lockup-stacked': () => lockupStacked(lines),
     'boxed-icon': () => boxedIcon({ fraction: 0.5 }),
     'boxed-lockup': () => boxedLockup(product.wordmark, { boxFraction: 0.5 }),
@@ -177,14 +179,14 @@ const RASTER = {
 };
 
 function ogCard(product) {
-  const piece = lockupHorizontal(product.wordmark);
+  const piece = lockupStandard(product);
   const scale = 630 / 4 / piece.height;
   const w = piece.width * scale;
   const h = piece.height * scale;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">`,
     `<rect width="1200" height="630" fill="${NAVY}"/>`,
-    `<g transform="translate(${(1200 - w) / 2} ${(630 - h) / 2}) scale(${scale})">${piece.body(WHITE)}</g>`,
+    `<g transform="translate(${(1200 - w) / 2} ${(630 - h) / 2}) scale(${scale})">${piece.body({ ink: WHITE })}</g>`,
     `</svg>`,
   ].join('');
 }
@@ -254,7 +256,7 @@ function run() {
     const table = forms(product);
     for (const name of product.forms) {
       const make = table[name];
-      if (!make) continue;
+      if (!make) throw new Error(`${product.name} lists the form "${name}", which does not exist for it (docs/decisions.md D8, D16)`);
       const boxed = name.startsWith('boxed');
       const variants = boxed
         ? Object.entries(BOXES)
@@ -340,7 +342,7 @@ function run() {
       const page = { width: 60 * MM, height: 60 * MM, shapes: [markShape(50, 5, 5, ink)] };
       write(`print/${product.name}/mark-${name}.pdf`, pdf([page], { title: `${product.title} mark`, note: NOTE }));
       write(`print/${product.name}/mark-${name}.eps`, eps(page, { title: `${product.title} mark` }));
-      const lock = lockupShapes(product.wordmark, 6, 5, 5, ink);
+      const lock = lockupShapes(product, 6, 5, 5, ink);
       const lockPage = { width: (lock.width + 10) * MM, height: (lock.height + 10) * MM, shapes: lock.shapes };
       write(`print/${product.name}/lockup-${name}.pdf`, pdf([lockPage], { title: `${product.title} lockup`, note: NOTE }));
       write(`print/${product.name}/lockup-${name}.eps`, eps(lockPage, { title: `${product.title} lockup` }));
@@ -355,14 +357,15 @@ function run() {
     write(`print/${product.name}/icon-reversed.pdf`, pdf([rev], { title: `${product.title} reversed icon`, note: NOTE }));
     write(`print/${product.name}/icon-reversed.eps`, eps(rev, { title: `${product.title} reversed icon` }));
   }
-  const cardPages = businessCard();
+  const company = products.find((p) => p.name === 'wavingeye');
+  const cardPages = businessCard(company);
   write('print/stationery/business-card.pdf', pdf([cardPages.front, cardPages.back], { title: 'WavingEye business card', note: NOTE }));
-  write('print/stationery/letterhead-a4.pdf', pdf([letterhead()], { title: 'WavingEye letterhead', note: NOTE }));
+  write('print/stationery/letterhead-a4.pdf', pdf([letterhead(company)], { title: 'WavingEye letterhead', note: NOTE }));
   write('print/README.md', printNote());
 
   // The email signature, which is the one place a PNG is the right answer:
   // no mail client can be relied on for SVG, and half of them strip <style>.
-  const sigSvg = toSvg(lockupHorizontal('WAVING EYE'), { ink: NAVY, title: 'WavingEye' });
+  const sigSvg = toSvg(lockupStandard(company), { ink: NAVY, title: 'WavingEye' });
   write('email/signature-lockup@2x.png', png(sigSvg, 440));
   write('email/signature.html', signature());
 

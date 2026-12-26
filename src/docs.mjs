@@ -332,8 +332,7 @@ ${cutComparison()}
 <h2><span class="n">03</span>Lockups</h2>
 <p>Artwork to type is one cap height everywhere. The two original lockups used 0.98 and 0.86 cap heights for the same relationship, which is what happens when the number lives in a hand rather than in a file. Cap height is nine ninths, so a capital letter is exactly one stroke width tall.</p>
 <div class="grid">
-${specimen('WavingEye, split', 'wavingeye/lockup-split-navy.svg', { h: 78 })}
-${specimen('WavingEye, horizontal', 'wavingeye/lockup-horizontal-navy.svg', { h: 60 })}
+${specimen('WavingEye, standard', 'wavingeye/lockup-split-navy.svg', { h: 78 })}
 ${specimen('WavingEye, stacked', 'wavingeye/lockup-stacked-navy.svg', { h: 110 })}
 ${specimen('WavingEye, reversed', 'wavingeye/lockup-split-white.svg', { on: 'dark', h: 78 })}
 ${specimen('Hikaru, boxed', 'hikaru/boxed-lockup-white-on-navy.svg', { h: 84 })}

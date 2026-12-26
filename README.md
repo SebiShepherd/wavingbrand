@@ -53,6 +53,10 @@ That produces every legal colourway of every named form, every platform icon at
 its own padding, an ICO, a theme-aware SVG favicon, an Open Graph card and a
 manifest entry.
 
+A name of two words also takes `"split": ["WAVING", "EYE"]` and
+`lockup-split`: the mark then stands between the words in every generated
+place, and `lockup-horizontal` is refused (`docs/decisions.md` D16).
+
 ## Consuming it from another project
 
 The repository is public, so the assets are fetchable without a credential.
@@ -67,7 +71,7 @@ change what your page renders:
   href="https://cdn.jsdelivr.net/gh/SebiShepherd/wavingbrand@v0.1.0/dist/tokens/brand.css"
 />
 <img
-  src="https://cdn.jsdelivr.net/gh/SebiShepherd/wavingbrand@v0.1.0/dist/wavingeye/lockup-horizontal-navy.svg"
+  src="https://cdn.jsdelivr.net/gh/SebiShepherd/wavingbrand@v0.1.0/dist/wavingeye/lockup-split-navy.svg"
 />
 ```
 
