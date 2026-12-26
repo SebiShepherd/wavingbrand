@@ -1,6 +1,6 @@
 # Packet 0001: kagami holds the change process
 
-- Status: **in progress**
+- Status: **done**
 - Started: 2026-12-26T21:00:00+01:00
 - Issue: none; step 2 of the order of work in spec 0002, and the sponsor's yes
   in the chat of 2026-12-26 to the read-only key and to the pattern below
@@ -47,6 +47,6 @@ nothing raises it automatically. Both are asked of kagami, not worked around.
 
 ## Done when
 
-- [ ] gate: check-packet-done
+- [x] gate: check-packet-done
 - [x] test: npm run gates
-- [ ] gate: check-approval
+- [x] gate: check-approval
