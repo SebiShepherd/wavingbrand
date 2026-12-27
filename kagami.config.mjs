@@ -26,6 +26,17 @@ export default {
   adoptedAt: '3e86a73a8bc50971726a0d5a155308535202aa1e',
 
   /**
+   * Where text a person reads is written: the guidelines page, the email
+   * signature, the card and the letterhead. Named here, because without screens
+   * kagami reads these files as code and calls them clean. No dot between items
+   * and no dash, on paper as on a screen: a screen reader passes over a middle
+   * dot by default, so the items run together
+   * (https://github.com/nvaccess/nvda/blob/master/source/locale/en/symbols.dic),
+   * and the sponsor asked for the rule here on 2026-12-27.
+   */
+  language: { words: 'docs/words.txt', texts: [/^src\/(docs|build|print)\.mjs$/] },
+
+  /**
    * No screens. A surface is a screen somebody uses, and this repository draws
    * files; its one page, the guidelines, is generated from them. What a change
    * to the artwork owes is in docs/specs/0002-how-this-repository-works.md.

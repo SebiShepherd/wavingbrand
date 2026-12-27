@@ -42,6 +42,12 @@ None. Spec 0002 settles them in K1 to K4, V5 and P2.
   trigger, no job, no runner), each in a file of its own: actionlint reports
   all four.
 
+- A middle dot and a dash planted in the guidelines page, the email signature
+  and the letterhead: kagami called all three clean before `language.texts`
+  named the files, and refuses all three since. The same in
+  `brand/stationery/card.json` and a product's wordmark still passes, because
+  the check reads no JSON. That is reported to kagami and not worked around.
+
 ## Done when
 
 - [x] gate: check-packet-done
