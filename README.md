@@ -281,7 +281,7 @@ Playwright: no browser, resvg renders, its own pixel diff. `visual.comparedPatte
 exists because of that, and the three patterns here are the three states the
 gate reports.
 
-CI runs kagami's gates at the version named in `.github/actions/kagami/action.yml`.
+CI runs kagami's gates at the version named in `.github/kagami-version`.
 kagami is private, so the version is not in `package.json`: nobody needs kagami
 to use, build or test this repository. A pull request from a fork gets no
 secrets, so there the gates are skipped and say so.
