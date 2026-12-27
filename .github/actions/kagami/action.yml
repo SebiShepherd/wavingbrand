@@ -1,6 +1,6 @@
 name: Fetch kagami
 description: >
-  Clones the framework at the version this repository is held to. kagami is
+  Clones the framework at the version .github/kagami-version names. kagami is
   private and this repository is public, so it is read with a read-only deploy
   key and never listed in package.json, where `npm ci` would fail for everybody
   without that key (docs/packets/0001-kagami-holds-the-change-process.md).
@@ -18,7 +18,6 @@ runs:
     - id: fetch
       shell: bash
       env:
-        KAGAMI_REF: 70d621325f30578a55cbb424974225f3b1ddf10a
         KAGAMI_DEPLOY_KEY: ${{ inputs.key }}
         FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
       run: |
@@ -40,7 +39,9 @@ runs:
         ssh-keyscan -t ed25519 github.com > "$RUNNER_TEMP/known_hosts" 2>/dev/null
         export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/kagami-key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
         git clone --quiet --filter=blob:none git@github.com:SebiShepherd/kagami.git "$RUNNER_TEMP/kagami"
-        git -C "$RUNNER_TEMP/kagami" checkout --quiet "$KAGAMI_REF"
+        ref=$(sed -n 's/^[^#]*#//p' .github/kagami-version | tr -d '[:space:]')
+        if [ -z "$ref" ]; then echo ".github/kagami-version names no version."; exit 1; fi
+        git -C "$RUNNER_TEMP/kagami" checkout --quiet "$ref"
         npm ci --omit=dev --ignore-scripts --silent --prefix "$RUNNER_TEMP/kagami"
         rm -f "$RUNNER_TEMP/kagami-key"
         echo "available=true" >> "$GITHUB_OUTPUT"

@@ -27,14 +27,14 @@ export default {
 
   /**
    * Where text a person reads is written: the guidelines page, the email
-   * signature, the card and the letterhead. Named here, because without screens
+   * signature, the card, the letterhead and the words in the logos. Named here, because without screens
    * kagami reads these files as code and calls them clean. No dot between items
    * and no dash, on paper as on a screen: a screen reader passes over a middle
    * dot by default, so the items run together
    * (https://github.com/nvaccess/nvda/blob/master/source/locale/en/symbols.dic),
    * and the sponsor asked for the rule here on 2026-12-27.
    */
-  language: { words: 'docs/words.txt', texts: [/^src\/(docs|build|print)\.mjs$/] },
+  language: { words: 'docs/words.txt', texts: [/^src\/(docs|build|print)\.mjs$/, /^brand\/(products|stationery)\/.+\.json$/] },
 
   /**
    * No screens. A surface is a screen somebody uses, and this repository draws
