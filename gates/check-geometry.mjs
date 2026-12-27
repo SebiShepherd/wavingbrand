@@ -3,6 +3,8 @@
  *
  * A path edited by hand in dist/, or a generator that drifts from
  * brand/tokens/geometry.json, both show up here as a ratio that moved.
+ *
+ * Basis: decision D2.
  */
 import { outline, STANDARD, SMALL, width } from '../src/mark.mjs';
 import { tokens } from '../src/tokens.mjs';

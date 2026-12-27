@@ -5,6 +5,8 @@
  * neutral-50. That costs about 0.2 of a ratio, which took every accent's text
  * step from 4.52 to 4.33, which is the difference between passing and failing.
  * Nobody would have seen it. This is the check that does.
+ *
+ * Basis: standard, WCAG 2.2 success criteria 1.4.3 and 1.4.11, and decision D9.
  */
 import { ROLES } from '../src/emit.mjs';
 import { tokens, resolve } from '../src/tokens.mjs';

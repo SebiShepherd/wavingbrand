@@ -16,6 +16,8 @@
  * shipped outline closed completely at 24 px and no gate had ever rasterised
  * one. `OUTLINE_MIN_PX` is the size it is declared usable from, and this refuses
  * a geometry that stops holding there.
+ *
+ * Basis: decision D3, and D14 for the outline.
  */
 import { readFileSync } from 'node:fs';
 import { OUTLINE_MIN_PX } from '../src/mark.mjs';

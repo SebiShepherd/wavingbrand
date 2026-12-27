@@ -21,6 +21,15 @@ jobs:
           # same reason dist/ is: a build that resolves differently on a
           # different day is not a build.
           cache: npm
+      # The workflow files, read by a maintained tool instead of our own check. A
+      # broken ci.yml is held by the required checks: it reports none of them.
+      # The release and its checksum: https://github.com/rhysd/actionlint/releases/tag/v1.7.12
+      - name: actionlint
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/actionlint.tgz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum --check --quiet
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
       - run: npm ci
       # The build runs first because every gate reads dist/, and check-dist-clean
       # then rebuilds and asks git whether anything moved. A file edited by hand

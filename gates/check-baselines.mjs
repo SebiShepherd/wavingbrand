@@ -8,30 +8,19 @@
  * (kagami src/visual.mjs).
  *
  * So: new, deviated, and orphaned are three states here, not one.
+ *
+ * Basis: decision D10.
  */
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pixels, sources, WIDTH } from '../src/baseline.mjs';
-import { report } from './lib.mjs';
+import { renders } from '../src/baseline.mjs';
+import { decodePng, report } from './lib.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
-const DIST = join(root, 'dist');
-const BASE = join(root, 'baselines');
+const BASE = fileURLToPath(new URL('../baselines', import.meta.url));
 
-/** Antialiasing noise between resvg patch versions, not a change to the artwork. */
+/** Antialiasing noise between renderer patch versions, not a change to the artwork. */
 const CHANNEL_SLACK = 2;
-
-function decode(png) {
-  // The baseline is a PNG; re-render it through the same pipeline so the two
-  // sides are compared as pixels rather than as compressed bytes. Its own
-  // dimensions come out of the IHDR, because wrapping it in a square viewBox
-  // and scaling to the baseline width would resample every non-square asset.
-  const w = png.readUInt32BE(16);
-  const h = png.readUInt32BE(20);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><image href="data:image/png;base64,${png.toString('base64')}" width="${w}" height="${h}"/></svg>`;
-  return pixels(svg);
-}
 
 function walkPngs(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -43,20 +32,19 @@ function walkPngs(dir, out = []) {
   return out;
 }
 
-export default function check() {
+export default async function check() {
   const fail = [];
   const seen = new Set();
 
-  for (const file of sources()) {
-    const rel = relative(DIST, file).replace(/\.svg$/, '.png');
+  for await (const { rel, png } of renders()) {
     const baseline = join(BASE, rel);
     seen.add(baseline);
     if (!existsSync(baseline)) {
       fail.push(`${rel}: no baseline. Run \`npm run baselines\` and commit it in this change.`);
       continue;
     }
-    const now = pixels(readFileSync(file, 'utf8'));
-    const then = decode(readFileSync(baseline));
+    const now = decodePng(png);
+    const then = decodePng(readFileSync(baseline));
     if (now.w !== then.w || now.h !== then.h) {
       fail.push(`${rel}: ${then.w}x${then.h} became ${now.w}x${now.h}`);
       continue;
@@ -78,5 +66,5 @@ export default function check() {
     if (!seen.has(orphan))
       fail.push(`${relative(BASE, orphan)}: a baseline with no asset. Delete it or restore the asset.`);
 
-  return report(`every SVG matches its committed baseline at ${WIDTH}px`, fail);
+  return report(`every SVG and every print page matches its committed baseline (${seen.size})`, fail);
 }

@@ -10,6 +10,8 @@
  * the product's own token file and its own check; this copy is here so that a
  * change to the pink, or to the rules, fails on the brand side before it
  * reaches anybody.
+ *
+ * Basis: decision D11.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

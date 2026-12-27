@@ -5,6 +5,8 @@
  * a given ink on a given stock, and the only instrument that settles it is a
  * printed proof. So this gate checks the two things a program can check, and
  * reports the one it cannot.
+ *
+ * Basis: decision D7.
  */
 import { readFileSync } from 'node:fs';
 import { walk, report, DIST } from './lib.mjs';

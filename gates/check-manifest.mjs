@@ -12,6 +12,8 @@
  * is the narrower question of whether the manifest agrees with the dist/ it is
  * part of, which a rebuild would not catch: a manifest that omitted the same
  * file twice would be consistently wrong.
+ *
+ * Basis: decision D21.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';

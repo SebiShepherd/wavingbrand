@@ -19,6 +19,8 @@
  *
  * The motion and sound tokens are tuned numbers with no other gate behind
  * them, so every value in those two files is held to the same rule.
+ *
+ * Basis: decision D20.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

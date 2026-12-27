@@ -4,6 +4,8 @@
  * The whole point of parameters is that no file is drawn twice. A hand edit in
  * dist/ is a fork of the artwork that nothing else knows about, so it is caught
  * here rather than discovered on a business card.
+ *
+ * Basis: decision D22.
  */
 import { execFileSync } from 'node:child_process';
 import { report } from './lib.mjs';

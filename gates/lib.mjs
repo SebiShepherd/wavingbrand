@@ -32,7 +32,8 @@ export function decodePng(buf) {
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
     `<image href="data:image/png;base64,${buf.toString('base64')}" width="${w}" height="${h}"/></svg>`;
-  const r = new Resvg(svg, { fitTo: { mode: 'width', value: w } }).render();
+  // A decoded picture holds no text, and loading the system's fonts for each one took most of the run.
+  const r = new Resvg(svg, { fitTo: { mode: 'width', value: w }, font: { loadSystemFonts: false } }).render();
   return { w: r.width, h: r.height, px: Buffer.from(r.pixels) };
 }
 
