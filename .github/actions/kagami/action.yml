@@ -6,31 +6,18 @@ description: >
   without that key (docs/packets/0001-kagami-holds-the-change-process.md).
 inputs:
   key:
-    description: The read-only deploy key; empty on a pull request from a fork.
-    required: false
-outputs:
-  available:
-    description: Whether the framework is there to run.
-    value: ${{ steps.fetch.outputs.available }}
+    description: The read-only deploy key.
+    required: true
 runs:
   using: composite
   steps:
-    - id: fetch
-      shell: bash
+    - shell: bash
       env:
         KAGAMI_DEPLOY_KEY: ${{ inputs.key }}
-        FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
       run: |
         set -euo pipefail
         if [ -z "$KAGAMI_DEPLOY_KEY" ]; then
-          # A fork gets no secrets:
-          # https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
-          # Anywhere else a missing key fails, because nothing would be held.
-          if [ "$FORK" = "true" ]; then
-            echo "::notice title=Framework gates skipped::This pull request comes from a fork, which gets no secrets, so the maintainer's private gates did not run. They run when the change reaches the repository."
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          # Never a pass: nothing would have been judged.
           echo "KAGAMI_DEPLOY_KEY is not set, so nothing here is enforced."
           exit 1
         fi
@@ -44,4 +31,3 @@ runs:
         git -C "$RUNNER_TEMP/kagami" checkout --quiet "$ref"
         npm ci --omit=dev --ignore-scripts --silent --prefix "$RUNNER_TEMP/kagami"
         rm -f "$RUNNER_TEMP/kagami-key"
-        echo "available=true" >> "$GITHUB_OUTPUT"
