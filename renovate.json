@@ -1,5 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["local>SebiShepherd/kagami//renovate/framework-pin"],
-  "enabledManagers": ["npm", "github-actions", "custom.regex"]
+  "enabledManagers": ["npm", "github-actions", "custom.regex"],
+  "timezone": "Europe/Berlin",
+  "schedule": ["* 0-5 * * 1"],
+  "dependencyDashboard": { "enabled": true },
+  "minimumReleaseAge": "7 days",
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 1,
+  "platformCommit": "enabled",
+  "platformAutomerge": false,
+  "automergeType": "pr",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": { "labels": ["security"] },
+  "packageRules": [
+    { "matchUpdateTypes": ["major"], "dependencyDashboardApproval": true },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchDepNames": ["!kagami"],
+      "groupName": "npm minor and patch",
+      "groupSlug": "npm-minor-and-patch"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "workflow actions",
+      "groupSlug": "workflow-actions",
+      "automerge": false
+    }
+  ]
 }
