@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>SebiShepherd/kagami//renovate/framework-pin"],
+  "enabledManagers": ["npm", "github-actions", "custom.regex"]
+}
