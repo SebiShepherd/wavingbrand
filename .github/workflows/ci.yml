@@ -13,8 +13,8 @@ jobs:
     name: build · gates
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
           # `npm ci` needs the lockfile, and the lockfile is committed for the
@@ -29,7 +29,9 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/actionlint.tgz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum --check --quiet
           tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
-          "$RUNNER_TEMP/actionlint"
+          # 1.7.12 does not know this permission yet, and GitHub documents it:
+          # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+          "$RUNNER_TEMP/actionlint" -ignore 'unknown permission scope "vulnerability-alerts"'
       - run: npm ci
       # The build runs first because every gate reads dist/, and check-dist-clean
       # then rebuilds and asks git whether anything moved. A file edited by hand
@@ -42,3 +44,16 @@ jobs:
       # tokens, the assets and the guidelines are all output, and none of them
       # is edited by hand.
       - run: git diff --exit-code -- dist docs brand/tokens
+
+  # The guidelines page against its approved pictures. In Playwright's own
+  # container, the one the pictures were made in: a browser draws a page
+  # differently on another system (tests/guidelines.spec.mjs). The version is
+  # the one of @playwright/test in package.json, and both are raised together.
+  page:
+    name: guidelines page
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - run: npm ci
+      - run: npm run page

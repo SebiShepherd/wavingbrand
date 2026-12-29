@@ -37,11 +37,11 @@ export default {
   language: { words: 'docs/words.txt', texts: [/^src\/(docs|build|print)\.mjs$/, /^brand\/(products|stationery)\/.+\.json$/] },
 
   /**
-   * No screens. A surface is a screen somebody uses, and this repository draws
-   * files; its one page, the guidelines, is generated from them. What a change
-   * to the artwork owes is in docs/specs/0002-how-this-repository-works.md.
+   * One screen: the guidelines, a public page strangers open. It is generated,
+   * and that does not make it less of a screen. The files this repository ships
+   * are judged by gates/check-baselines.mjs instead.
    */
-  surfaces: [],
+  surfaces: [[/^(src\/docs\.mjs|docs\/index\.html)$/, 'guidelines']],
 
   /**
    * Code no single surface owns. The build reaches every asset, so a change to
@@ -58,7 +58,6 @@ export default {
     /^brand\/tokens\/typography\.json$/,
     /^src\/(print|pdf|path)\.mjs$/,
     /^brand\/(stationery|tokens\/print\.json)/,
-    /^src\/docs\.mjs$/,
     /^src\/(build|svg|tokens|baseline)\.mjs$/,
     /^brand\/fonts\//,
     // The lockfile belongs here rather than in `ignored`, and the reason is
@@ -82,7 +81,7 @@ export default {
    * approval look like a rewrite.
    */
   ignored: [
-    /^docs\//,
+    /^docs\/(?!index\.html$)/,
     /^dist\//,
     /^prototypes\//,
     /^\.github\//,
@@ -109,20 +108,25 @@ export default {
   normative: [/^gates\//, /^brand\/tokens\//, /^src\/(?!.*\.test\.mjs$).+\.mjs$/, /^kagami\.config\.mjs$/],
 
   visual: {
-    command: ['node', 'gates/check-baselines.mjs'],
-    baselinesDir: 'baselines',
-    updateHint: 'npm run baselines, and commit the result in the same change',
-
-    /**
-     * What this repository's comparator says when it compared and disagreed.
-     *
-     * Three states, not two, which is why both are here: a render that differs
-     * is a finding about the artwork, and a baseline that is missing is a state
-     * waiting to be approved rather than a broken run. Anything else in the
-     * output means the comparator never got to compare.
-     */
-    comparedPatterns: [/channel samples differ/, /no baseline\. Run/, /became \d+x\d+/],
+    command: ['npm', 'run', 'page'],
+    baselinesDir: 'baselines/page',
+    resultsDir: 'test-results',
+    updateHint: 'npm run page:approve in the container of the CI job, and commit the result in the same change',
+    /** What Playwright prints when it compared, or found no picture to compare with. */
+    comparedPatterns: [/of all image pixels\) are different/, /Expected an image \d+px by/, /snapshot doesn't exist/i],
+    frames: [
+      [390, 844],
+      [1280, 720],
+    ],
+    /** The page has two states, light and dark. The shipped files are compared by gates/check-baselines.mjs. */
+    pairs: [
+      { surface: 'guidelines', state: 'light', narrow: 'guidelines-light-narrow.png', wide: 'guidelines-light-wide.png' },
+      { surface: 'guidelines', state: 'dark', narrow: 'guidelines-dark-narrow.png', wide: 'guidelines-dark-wide.png' },
+    ],
   },
+
+  /** How packages are updated: how often, after what wait, and by whom (packet 0007). */
+  dependencies: { policy: 'docs/dependency-policy.md' },
 
   /**
    * No personas, no tasks, no seed, no API. There is nobody to walk and nothing

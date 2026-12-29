@@ -14,13 +14,15 @@
  * Overwriting is the approval. Doing it in a commit that contains nothing else
  * is the tell that somebody approved a deviation without reading it.
  */
-import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renders } from '../src/baseline.mjs';
 
 const out = fileURLToPath(new URL('../baselines', import.meta.url));
-rmSync(out, { recursive: true, force: true });
+// Everything but baselines/page/, which a browser draws: npm run page:approve.
+for (const name of existsSync(out) ? readdirSync(out) : [])
+  if (name !== 'page') rmSync(join(out, name), { recursive: true, force: true });
 
 let n = 0;
 for await (const { rel, png } of renders()) {

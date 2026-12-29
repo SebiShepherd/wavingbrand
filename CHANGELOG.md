@@ -13,6 +13,8 @@ before 1.0.0 a breaking change raises the minor version.
 
 - Every page of a print PDF is compared with an approved picture.
 - Every check names what it rests on.
+- The guidelines page is compared with approved pictures, light and dark, narrow
+  and wide.
 
 ### Changed
 

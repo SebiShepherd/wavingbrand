@@ -528,3 +528,17 @@ this; it is our own choice (spec 0002, S1, S3 and S4).
 
 **Cost:** larger pull requests, and a build that has to give the same bytes
 everywhere.
+
+## D23 The guidelines page is a screen, and is compared like one
+
+The guidelines are generated, and strangers open them, so they are a screen and
+not a by-product. `tests/guidelines.spec.mjs` draws the page narrow and wide,
+light and dark, and compares it with `baselines/page/`. That is Playwright's own
+way of comparing; nothing here is written for it but the four views. They are
+made and compared in Playwright's container alone, because "browser rendering
+can vary based on the host OS, version, settings, hardware"
+(<https://playwright.dev/docs/test-snapshots>, read 2026-12-26).
+
+**Cost:** a browser container in CI, and a second way to approve a picture:
+`npm run page:approve` beside `npm run baselines`. The page loads its fonts from
+Google, so the comparison needs that server to answer.
