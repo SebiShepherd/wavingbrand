@@ -24,7 +24,7 @@ name.
 - dark, chosen by the system's setting
 
 The page is one document without a server: nothing loads, fails or is empty. If
-the font server does not answer, the text stands in the system's fonts.
+a font file is missing, the text stands in the system's fonts.
 
 ## Frames
 

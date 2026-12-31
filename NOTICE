@@ -53,5 +53,9 @@ Project Authors, under the SIL Open Font License 1.1. Its text is in
 `brand/fonts/OFL.txt`. The OFL permits the use made of it here, including
 setting a wordmark in it and shipping outlines of that wordmark.
 
+The guidelines page carries two typefaces of its own in `docs/fonts/`: Montserrat
+again, and IBM Plex, copyright IBM Corp. with Reserved Font Name "Plex". Both are
+under the SIL Open Font License 1.1, and both texts lie beside the files.
+
 The wordmark's *letterforms* are Montserrat's and are OFL. The wordmark as a
 mark of WavingEye is not.

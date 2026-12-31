@@ -21,6 +21,7 @@ before 1.0.0 a breaking change raises the minor version.
 - actionlint reads the workflow files instead of a check of our own.
 - The checks run once per push, in one workflow, and a pull request that waits
   for approval alone carries the label `ready for approval`.
+- The guidelines page brings its own fonts and loads nothing from another server.
 
 ## [0.5.0], 2026-12-26
 
