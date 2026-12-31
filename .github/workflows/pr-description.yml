@@ -1,10 +1,11 @@
 name: Pull request description
 
 # `edited` too: the description is judged, and GitHub runs pull_request
-# workflows only on opened, synchronize and reopened by default.
+# workflows only on opened, synchronize and reopened by default. The two of the
+# draft, because only a pull request that is no draft is ready for approval.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened, edited, ready_for_review, converted_to_draft]
 
 permissions:
   contents: read
@@ -15,10 +16,10 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
       - uses: ./.github/actions/kagami
@@ -36,3 +37,68 @@ jobs:
     steps:
       - run: |
           echo "::notice title=A maintainer takes this over::This pull request comes from a fork. The framework's gates need a key a fork does not get, so the required check 'framework gates' never reports here and the pull request cannot be merged as it is. A maintainer reads the change and brings it onto a branch of this repository, where the gates run."
+
+  # `ready for approval` is set by the last job of ci.yml, which
+  # judges once and may be done before this description, its next edit or the end
+  # of the draft. So that job runs again here, and only that one: "Jobs that
+  # aren't included keep their outputs from the previous attempt".
+  # https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
+  # (read 2026-12-30)
+  # Known limit, from the same page: a run "can be re-run a maximum of 50 times".
+  # After that many edits without a new commit this job fails and the label stays
+  # as it is.
+  ready:
+    name: ready for approval, judged again
+    needs: description
+    # A fork's token may write neither labels nor runs.
+    if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      pull-requests: write
+    steps:
+      - name: The last job of the CI judges again
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PULL: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          DESCRIPTION: ${{ needs.description.result }}
+        run: |
+          set -euo pipefail
+          if [ "$DESCRIPTION" != success ]; then
+            # The last job leaves a check that failed in another run to that run.
+            if gh api "repos/$GH_REPO/issues/$PULL/labels" --jq '.[].name' | grep -qx 'ready for approval'; then
+              gh api -X DELETE "repos/$GH_REPO/issues/$PULL/labels/ready%20for%20approval" --silent
+            fi
+            echo "The description is not accepted: no label."
+            exit 0
+          fi
+          # A job runs again only once its whole run is completed.
+          while :; do
+            read -r run state < <(gh api -X GET "repos/$GH_REPO/actions/workflows/ci.yml/runs" \
+              -f head_sha="$SHA" -f branch="$BRANCH" -f event=push -f per_page=1 \
+              --jq '.workflow_runs[0] | "\(.id) \(.status)"')
+            if [ "$run" = null ]; then
+              echo "No run of this commit yet: its last job will see this description."
+              exit 0
+            fi
+            read -r job begun < <(gh api "repos/$GH_REPO/actions/runs/$run/jobs?per_page=100" \
+              --jq '[.jobs[] | select(.name == "ready for approval")][0] | "\(.id) \(.status)"')
+            if [ "$state" = completed ]; then break; fi
+            if [ "$begun" != in_progress ] && [ "$begun" != completed ]; then
+              echo "The last job of run $run has not begun and will see this description."
+              exit 0
+            fi
+            sleep 5
+          done
+          # Never for an older commit: where a project groups its runs by branch,
+          # the older run would end the newer one.
+          if [ "$job" = null ] || [ "$(gh api "repos/$GH_REPO/pulls/$PULL" --jq .head.sha)" != "$SHA" ]; then
+            echo "No last job to run again, or a newer commit is there."
+            exit 0
+          fi
+          gh api -X POST "repos/$GH_REPO/actions/jobs/$job/rerun" --silent
+          echo "Judged again: job $job of run $run."

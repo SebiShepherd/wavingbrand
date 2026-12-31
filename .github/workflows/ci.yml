@@ -1,20 +1,57 @@
 name: brand
 
+# Every push to a branch, once, and nothing else. Every required check is a job of
+# this one workflow, because the last job, `ready`, has to wait for all of them
+# (packet 0008). A pull request starts no job here, on purpose: `framework gates`
+# is a required check, and a job skipped by a condition reports "Success" and
+# "will not prevent a pull request from merging, even if it is a required check":
+# https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions
+# The description is judged by pr-description.yml, which also speaks to a fork.
 on:
   # Branches only. A tag push re-ran this whole workflow alongside release.yml,
   # which rebuilds and gates the same tree, so the tag got two identical
   # verdicts and twice the runner minutes.
   push:
     branches: ['**']
-  pull_request:
 
+permissions:
+  contents: read
+
+# On GitHub's runners and never on ours, because self-hosted runners "should
+# almost never be used for public repositories":
+# https://docs.github.com/en/actions/reference/security/secure-use
 jobs:
+  # A label is not bound to a commit, so a new push takes `ready for approval` off
+  # its pull request before anything else. The other jobs wait for this one, and
+  # their `if` lets them run also when it failed.
+  unready:
+    name: ready signal off
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      - uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          READY_SHA: ${{ github.sha }}
+        run: node "$RUNNER_TEMP/kagami/tools/ready-signal.mjs" clear
+
   build:
     name: build · gates
+    needs: unready
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
           # `npm ci` needs the lockfile, and the lockfile is committed for the
@@ -42,3 +79,69 @@ jobs:
       # tokens, the assets and the guidelines are all output, and none of them
       # is edited by hand.
       - run: git diff --exit-code -- dist docs brand/tokens
+
+  # The framework's rules, at the version .github/kagami-version names: the change
+  # process of docs/specs/0002-how-this-repository-works.md.
+  framework:
+    name: framework gates
+    needs: unready
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    outputs:
+      report: ${{ steps.report.outputs.report }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      - uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - env:
+          BASE_REF: origin/main
+          GH_TOKEN: ${{ github.token }}
+          KAGAMI_STEP_REPORT: ${{ runner.temp }}/steps.json
+        run: node "$RUNNER_TEMP/kagami/tools/gates.mjs"
+      # Which gates refused, and which only for the missing approval, for `ready`.
+      - id: report
+        if: always()
+        run: echo "report=$(cat "$RUNNER_TEMP/steps.json" 2>/dev/null)" >> "$GITHUB_OUTPUT"
+
+  # After every other job, also when one failed: sets `ready for approval` on the
+  # pull request of this commit, or takes it off. pr-description.yml runs this job
+  # again, and finds it by its name. A job added here goes into `needs` too.
+  ready:
+    name: ready for approval
+    needs: [unready, build, framework]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # The sponsors and the framework's version as the default branch names
+          # them: a branch cannot choose who judges it.
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      - uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          READY_SHA: ${{ github.sha }}
+          READY_RUN: ${{ github.run_id }}
+          READY_REPORT: ${{ needs.framework.outputs.report }}
+        run: node "$RUNNER_TEMP/kagami/tools/ready-signal.mjs" judge
