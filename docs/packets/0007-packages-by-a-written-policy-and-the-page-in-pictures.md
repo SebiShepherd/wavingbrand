@@ -10,7 +10,7 @@
 - Objective: what updates may do here is written down and held, no workflow
   action can be exchanged under its tag, and a change to the guidelines page is
   seen in pictures
-- Output: `docs/dependency-policy.md`; thirteen `uses:` lines at a commit;
+- Output: `docs/dependency-policy.md` and the rule for it in `renovate.json`; thirteen `uses:` lines at a commit;
   `docs/design/surfaces/guidelines.md`; `tests/guidelines.spec.mjs`,
   `playwright.config.mjs`, `baselines/page/` and the CI job `guidelines page`;
   decision D23
@@ -32,6 +32,11 @@
 None. That the page is a screen follows from the research on repositories
 without screens, and D23 writes it down; the sponsor approves D23 and the four
 pictures with the pull request, as C2 and C3 of spec 0002 ask.
+
+Small updates merge without a person, by the sponsor's decision for all projects.
+The first draft of the policy kept them waiting, because a renderer can move a
+logo by a pixel; the required checks see that, so it was no reason. With this
+change `guidelines page` becomes a required check on `main`.
 
 ## Measured
 

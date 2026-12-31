@@ -13,6 +13,7 @@
   "automergeType": "pr",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": { "labels": ["security"] },
+  "prHeader": "## Worum es geht\n\nDas Update-Werkzeug hebt hier Versionen fremder Bausteine an, nichts sonst. Kleine Updates der npm-Pakete ab Version 1.0 werden nach 14 Tagen Wartezeit ohne Freigabe gemergt, wenn alle Pflichtprüfungen grün sind. Dazu gehört der Vergleich aller Logos, Druckdateien und der Markenseite mit den freigegebenen Bildern. Große Sprünge, Versionen unter 1.0 und die Bausteine der CI werden nicht von selbst gemergt.\n\n## Beispiel\n\nEin neuer Stand des Programms, das die Logos zeichnet, erscheint. Nach 14 Tagen zeichnet die CI damit alle Logos neu. Sind sie unverändert, wird das Update gemergt. Weicht eines ab, bleibt der Pull Request rot und der alte Stand in Betrieb.",
   "packageRules": [
     { "matchUpdateTypes": ["major"], "dependencyDashboardApproval": true },
     {
@@ -23,10 +24,26 @@
       "groupSlug": "npm-minor-and-patch"
     },
     {
+      "description": "On its own: a new browser may draw the page differently, and then only this update waits.",
+      "matchDepNames": ["@playwright/test"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "playwright",
+      "groupSlug": "playwright"
+    },
+    {
       "matchManagers": ["github-actions"],
       "groupName": "workflow actions",
       "groupSlug": "workflow-actions",
       "automerge": false
+    },
+    {
+      "description": "Merged without a person once the required checks are green, the comparison with the approved pictures among them (docs/dependency-policy.md).",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^[~^]?0\\./",
+      "matchDepNames": ["!kagami"],
+      "minimumReleaseAge": "14 days",
+      "automerge": true
     }
   ]
 }
