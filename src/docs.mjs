@@ -141,12 +141,23 @@ const CHANGES = [
   ['mark bounding box', '31.9996 ninths', '32 ninths', '+0.003%'],
 ];
 
+// From docs/fonts and never from another server, which would learn who opens the
+// page (decision D24). The files hold Latin; the page uses nothing else.
+const FONTS = [
+  ['Montserrat', 'normal', '500 600', 'montserrat'],
+  ['IBM Plex Sans', 'normal', '400 500', 'plex-sans'],
+  ['IBM Plex Sans', 'italic', '400', 'plex-sans-italic'],
+  ['IBM Plex Mono', 'normal', '400', 'plex-mono-400'],
+  ['IBM Plex Mono', 'normal', '500', 'plex-mono-500'],
+]
+  .map(([family, style, weight, file]) => `@font-face{font-family:'${family}';font-style:${style};font-weight:${weight};font-display:swap;src:url(fonts/${file}.woff2) format('woff2')}`)
+  .join('\n');
+
 function page() {
   const geo = (k) => tokens[`grid.standard.${k}`];
   return `<title>WavingEye Brand Build</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
+${FONTS}
 :root{
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --sans:'IBM Plex Sans',system-ui,sans-serif;

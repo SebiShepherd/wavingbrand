@@ -540,5 +540,13 @@ can vary based on the host OS, version, settings, hardware"
 (<https://playwright.dev/docs/test-snapshots>, read 2026-12-26).
 
 **Cost:** a browser container in CI, and a second way to approve a picture:
-`npm run page:approve` beside `npm run baselines`. The page loads its fonts from
-Google, so the comparison needs that server to answer.
+`npm run page:approve` beside `npm run baselines`.
+
+## D24 The guidelines page loads nothing from another server
+
+Its fonts came from Google, so Google received the IP address of everybody who
+opened the page. They are in `docs/fonts/` now, the same files Google delivered.
+`tests/guidelines.spec.mjs` refuses a request to any other server. The sponsor
+asked for it on 2026-12-31, and for every dependency of this kind.
+
+**Cost:** 138 KB of fonts in the repository, and nobody updates them for us.

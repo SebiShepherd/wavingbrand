@@ -356,6 +356,7 @@ full.
 | `src/`, `gates/`, `tools/`, the workflows         | Apache-2.0 (`LICENSE`)                                  |
 | `dist/`, `init/`, `baselines/`, the colour values | the WavingEye identity. A trademark, licensed to nobody |
 | `brand/fonts/Montserrat[wght].ttf`                | SIL Open Font License 1.1                               |
+| `docs/fonts/`, Montserrat and IBM Plex            | SIL Open Font License 1.1                               |
 
 Apache-2.0 rather than MIT for section 6, which says in the licence itself that
 it grants no trademark rights. Being able to fetch a mark is not permission to
