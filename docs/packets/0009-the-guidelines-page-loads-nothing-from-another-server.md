@@ -36,6 +36,11 @@ page holds no other letters.
   of other servers found Google's two and no other that is loaded. The email
   signature and the logos load nothing.
 - All four approved pictures match without a new one.
+- Google's delivery also made the comparison unsteady: on main at 61852ff it
+  failed with 154 and 168 pixels, without a change to the page. Drawn six times
+  each on twenty GitHub machines, 19 of 480 pictures with Google's fonts differed
+  from the usual one, and none of 480 with the fonts from `docs/fonts/`. What
+  exactly differs in Google's case was not found.
 - With Google's link put back, the test names the address and turns red.
 
 ## Done when
