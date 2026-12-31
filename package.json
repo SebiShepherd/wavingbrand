@@ -20,7 +20,9 @@
     "docs": "node src/docs.mjs",
     "gates": "node gates/run.mjs",
     "check": "npm run tokens && npm run build && npm run docs && npm run gates",
-    "baselines": "node tools/baselines.mjs"
+    "baselines": "node tools/baselines.mjs",
+    "page": "playwright test",
+    "page:approve": "playwright test --update-snapshots=all"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
@@ -31,6 +33,7 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "1.66.1",
     "pdfjs-dist": "^6.5.438"
   },
   "repository": {

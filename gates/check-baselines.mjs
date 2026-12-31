@@ -62,8 +62,9 @@ export default async function check() {
     }
   }
 
+  // baselines/page/ is the guidelines page, compared by tests/guidelines.spec.mjs.
   for (const orphan of walkPngs(BASE))
-    if (!seen.has(orphan))
+    if (!seen.has(orphan) && !relative(BASE, orphan).startsWith('page/'))
       fail.push(`${relative(BASE, orphan)}: a baseline with no asset. Delete it or restore the asset.`);
 
   return report(`every SVG and every print page matches its committed baseline (${seen.size})`, fail);

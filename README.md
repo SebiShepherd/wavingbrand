@@ -259,6 +259,7 @@ Each one exists because of a defect in the original artwork.
 | `check-safe-zones`   | ink outside an Android or maskable crop, measured on the shipped PNG       |
 | `check-tight-bounds` | dead space, opaque backgrounds, colliding ids, fixed widths                |
 | `check-baselines`    | a change that keeps every ratio valid and still draws something else, print pages included |
+| `npm run page`       | the same for the guidelines page, in a browser: see `docs/decisions.md` D23 |
 | `check-print`        | a missing CMYK build, or a print file that carries RGB                     |
 | `check-vocabulary`   | a lightness ladder that cannot be solved into a compliant theme            |
 | `check-dist-clean`   | a file in `dist/` edited by hand                                           |

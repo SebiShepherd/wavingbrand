@@ -66,7 +66,9 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/actionlint.tgz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum --check --quiet
           tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
-          "$RUNNER_TEMP/actionlint"
+          # 1.7.12 does not know this permission yet, and GitHub documents it:
+          # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+          "$RUNNER_TEMP/actionlint" -ignore 'unknown permission scope "vulnerability-alerts"'
       - run: npm ci
       # The build runs first because every gate reads dist/, and check-dist-clean
       # then rebuilds and asks git whether anything moved. A file edited by hand
@@ -80,6 +82,22 @@ jobs:
       # is edited by hand.
       - run: git diff --exit-code -- dist docs brand/tokens
 
+  # The guidelines page against its approved pictures. In Playwright's own
+  # container, the one the pictures were made in: a browser draws a page
+  # differently on another system (tests/guidelines.spec.mjs). The container's
+  # version is read from package.json, so an update raises both at once.
+  page:
+    name: guidelines page
+    needs: unready
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - run: |
+          version=$(node -p "require('./package.json').devDependencies['@playwright/test']")
+          docker run --rm -v "$PWD:/work" -w /work "mcr.microsoft.com/playwright:v$version-noble" \
+            sh -c 'npm ci && npm run page'
+
   # The framework's rules, at the version .github/kagami-version names: the change
   # process of docs/specs/0002-how-this-repository-works.md.
   framework:
@@ -91,6 +109,8 @@ jobs:
       contents: read
       pull-requests: read
       issues: read
+      # The open vulnerability alerts, which check-dependencies holds to a deadline.
+      vulnerability-alerts: read
     outputs:
       report: ${{ steps.report.outputs.report }}
     steps:
@@ -118,7 +138,7 @@ jobs:
   # again, and finds it by its name. A job added here goes into `needs` too.
   ready:
     name: ready for approval
-    needs: [unready, build, framework]
+    needs: [unready, build, page, framework]
     if: always()
     runs-on: ubuntu-latest
     permissions:
